@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz de Noël The Office</title>
-<meta name="claude:search" content="Un quiz de Noël sur la série The Office, saison par saison, du plus facile au plus difficile. On tape sa réponse ou on demande quatre propositions, on gagne des Schrute Bucks et le Belsnickel rend son verdict. Le décor est un tableau en liège de bureau avec des mémos, des guirlandes et des easter eggs cachés.">
+<meta name="claude:search" content="Un quiz de Noël sur la série The Office, saison par saison, du plus facile au plus difficile. On tape sa réponse ou on demande quatre propositions, on gagne des Schrute Bucks et le Belsnickel rend son verdict. Le décor est un tableau en liège de bureau avec des rames de papier, des mémos, des guirlandes et des easter eggs cachés.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Permanent+Marker&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
@@ -45,16 +45,24 @@ aside.side{display:grid;gap:16px}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 
 body.playing .flyer p,body.playing .flyer small{display:none}body.playing .flyer h1{font-size:clamp(26px,4vw,34px);margin-bottom:0}
-/* classeurs */
+/* rames de papier */
 h2{font:400 26px/1.1 "Permanent Marker",cursive;color:#fff;margin:34px 0 14px;text-shadow:0 2px 0 rgba(0,0,0,.3)}
-.drawer{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px}
-.folder{border:0;background:var(--manila);text-align:left;padding:20px 14px 14px;position:relative;box-shadow:0 7px 12px rgba(0,0,0,.25);border-radius:0 6px 4px 4px;min-height:140px;transition:transform .15s;color:var(--ink)}
-.folder::before{content:"";position:absolute;top:-14px;left:0;width:55%;height:16px;background:var(--manila);border-radius:6px 6px 0 0}
-.folder:nth-child(odd){transform:rotate(-1deg)}.folder:nth-child(even){transform:rotate(1.2deg)}
-.folder:hover{transform:translateY(-6px) rotate(0)}
-.folder .n{font:400 32px/1 "Permanent Marker",cursive;color:var(--blue)}
-.folder .t{display:block;font:700 14px/1.3 "Courier Prime",monospace;margin-top:6px}
-.folder .best{position:absolute;right:10px;bottom:10px;font:700 13px "Courier Prime",monospace;border:2px solid var(--red);color:var(--red);padding:1px 6px;transform:rotate(-6deg)}
+.drawer{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:34px 26px;padding:22px 14px 0 0}
+.folder{border:0;padding:0;background:none;position:relative;text-align:left;color:var(--ink);display:block;transition:transform .2s}
+.folder:nth-child(odd){transform:rotate(-.8deg)}.folder:nth-child(even){transform:rotate(.9deg)}
+.folder:hover{transform:translateY(-5px)}
+.folder .top{position:absolute;left:0;right:0;top:-18px;height:18px;transform:skewX(-35deg);transform-origin:0 100%;background:repeating-linear-gradient(#fff 0 2px,#ddd8c8 2px 3px);z-index:0}
+.folder .edge{position:absolute;top:0;right:-12.6px;width:12.6px;height:100%;transform:skewY(-55deg);transform-origin:0 0;background:repeating-linear-gradient(90deg,#fff 0 1.5px,#d6d0bd 1.5px 2.5px);z-index:0}
+.folder .sheet{position:absolute;left:14%;width:64%;height:44px;top:-10px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);z-index:1;transition:transform .3s cubic-bezier(.2,1.4,.5,1);background-image:linear-gradient(transparent 9px,#cfdcf2 10px);background-size:100% 10px}
+.folder:hover .sheet,.folder:focus-visible .sheet{transform:translateY(-26px) rotate(-5deg)}
+.folder .face{position:relative;z-index:2;display:block;background:var(--w);min-height:138px;padding:12px 14px 12px;box-shadow:0 10px 14px rgba(0,0,0,.3);color:#fff;
+ background-image:linear-gradient(90deg,transparent 46%,rgba(0,0,0,.08) 47% 53%,transparent 54%)}
+.folder .brand{display:block;font:italic 700 13px "Work Sans",sans-serif;opacity:.9}
+.folder .lab{display:block;background:#fff;color:var(--ink);margin:8px -14px;padding:8px 14px;border-block:3px solid rgba(0,0,0,.15)}
+.folder .n{display:block;font:400 28px/1 "Permanent Marker",cursive;color:var(--w)}
+.folder .t{display:block;font:700 14px/1.3 "Courier Prime",monospace;margin-top:4px}
+.folder .cnt{display:block;font:700 13px "Courier Prime",monospace}
+.folder .best{position:absolute;right:8px;bottom:8px;font:700 13px "Courier Prime",monospace;border:2px solid #fff;color:#fff;padding:1px 6px;transform:rotate(-6deg)}
 
 /* mémo question */
 #quiz{display:none}
@@ -152,7 +160,7 @@ body.parkour .folder,body.parkour .memo,body.parkour .sticky,body.parkour .sign,
   <div class="flyer"><span class="pin"></span><span class="tape"></span>
     <div class="from">DE : Comité d'organisation des fêtes · À : tout le bureau</div>
     <h1>Le grand quiz de Noël de Scranton</h1>
-    <p>Neuf dossiers, un par saison. Dans chacun, huit questions qui montent du <b>niveau Kevin</b> au <b>niveau Dwight</b>. Tapez votre réponse : 3 Schrute Bucks. Vous séchez, ou vous vous trompez ? Les quatre propositions s'affichent : 1 Schrute Buck.</p>
+    <p>Neuf rames de papier, une par saison. Dans chacune, huit questions qui montent du <b>niveau Kevin</b> au <b>niveau Dwight</b>. Tapez votre réponse : 3 Schrute Bucks. Vous séchez, ou vous vous trompez ? Les quatre propositions s'affichent : 1 Schrute Buck.</p>
     <small>PS : il n'y aura pas de bretzels. Ni de Pretzel Day. Désolé Stanley. — A.M.</small>
   </div>
   <aside class="side">
@@ -162,13 +170,13 @@ body.parkour .folder,body.parkour .memo,body.parkour .sticky,body.parkour .sign,
 </header>
 
 <section id="home">
-  <h2>Choisissez un dossier</h2>
+  <h2>Choisissez une rame</h2>
   <div class="drawer" id="drawer"></div>
 </section>
 
 <section id="quiz">
   <div class="memo" id="memo"></div>
-  <button class="back" id="back">← Retour aux classeurs</button>
+  <button class="back" id="back">← Retour à la réserve de papier</button>
 </section>
 
 <div class="desk" aria-label="Le bureau">
@@ -293,6 +301,7 @@ const S=[
 ]}
 ];
 const LV={1:"Kevin",2:"Jim",3:"Dwight"};
+const W=["#2b4c9b","#c0262d","#2f6b3a","#b8860b","#7a3f8f","#d0602a","#1f7a8c","#5b5f66","#a8324a"];
 
 /* état */
 const $=i=>document.getElementById(i);
@@ -344,7 +353,7 @@ const setDays=reset=>{const s=$("sign");if(reset){days=0;s.classList.remove("res
 
 /* écran d'accueil */
 const home=()=>{document.body.classList.remove("playing");g=null;
- $("drawer").innerHTML=S.map((s,k)=>{const b=store.best[k];return `<button class="folder" data-s="${k}"><span class="n">Saison ${k+1}</span><span class="t">${s.t}</span>${b!=null?`<span class="best">${b}/24</span>`:""}</button>`}).join("");snap()};
+ $("drawer").innerHTML=S.map((s,k)=>{const b=store.best[k];return `<button class="folder" data-s="${k}" style="--w:${W[k]}" aria-label="Saison ${k+1} : ${s.t}"><span class="top"></span><span class="edge"></span><span class="sheet"></span><span class="face"><span class="brand">Dunder Mifflin</span><span class="lab"><span class="n">Saison ${k+1}</span><span class="t">${s.t}</span></span><span class="cnt">8 feuilles · 24 Schrute Bucks</span>${b!=null?`<span class="best">${b}/24</span>`:""}</span></button>`}).join("");snap()};
 $("drawer").addEventListener("click",e=>{const f=e.target.closest(".folder");if(f)start(+f.dataset.s)});
 
 const start=s=>{g={s,i:0,res:[],phase:"type"};document.body.classList.add("playing");draw(true);scrollTo({top:0,behavior:"smooth"})};
