@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz de Noël The Office</title>
-<meta name="claude:search" content="Un quiz de Noël sur la série The Office, saison par saison, du plus facile au plus difficile. On tape sa réponse ou on demande quatre propositions, on gagne des Schrute Bucks et le Belsnickel rend son verdict. Le décor est un tableau en liège de bureau avec des rames de papier, des mémos, des guirlandes et des easter eggs cachés.">
+<meta name="claude:search" content="Un quiz de Noël sur la série The Office, saison par saison, du plus facile au plus difficile. On tape sa réponse ou on demande quatre propositions, on gagne des Schrute Bucks et le Belsnickel rend son verdict. Le décor est un tableau en liège de bureau avec un entrepôt rempli de rames de papier, des mémos, des guirlandes et des easter eggs cachés.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Permanent+Marker&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
@@ -47,9 +47,27 @@ aside.side{display:grid;gap:16px}
 body.playing .flyer p,body.playing .flyer small{display:none}body.playing .flyer h1{font-size:clamp(26px,4vw,34px);margin-bottom:0}
 /* rames de papier */
 h2{font:400 26px/1.1 "Permanent Marker",cursive;color:#fff;margin:34px 0 14px;text-shadow:0 2px 0 rgba(0,0,0,.3)}
-.drawer{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:34px 26px;padding:22px 14px 0 0}
+.wh{margin-top:34px;background:#8f938d;border-top:16px solid #4f5450;box-shadow:0 12px 24px rgba(0,0,0,.35);
+ background-image:repeating-linear-gradient(0deg,transparent 0 38px,rgba(0,0,0,.16) 38px 40px),repeating-linear-gradient(90deg,transparent 0 78px,rgba(0,0,0,.1) 78px 80px)}
+.whsign{display:block;width:fit-content;max-width:calc(100% - 32px);margin:22px auto 6px;background:#f2c522;color:var(--ink);padding:8px 22px;font:800 clamp(22px,4vw,30px)/1.1 "Work Sans",sans-serif;text-align:center;border:4px solid var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.whsign small{display:block;font:700 14px "Courier Prime",monospace}
+.drawer{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));padding:10px 16px 0}
+.bay{padding:48px 16px 0;border-inline:7px solid #2a5ea8;background:linear-gradient(90deg,rgba(0,0,0,.12),transparent 20%,transparent 80%,rgba(0,0,0,.12))}
+.pallet{display:block;height:13px;margin:0 -4px;background:repeating-linear-gradient(90deg,#b98d52 0 24px,#6e4f2a 24px 30px)}
+.beam{display:block;height:14px;margin:0 -16px;background:#e2652a;border-bottom:3px solid #a7441a}
+.floor{position:relative;height:110px;margin-top:18px;background:#b9b4a8;border-top:8px solid #f2c522;display:flex;align-items:flex-end;justify-content:space-between;padding:0 16px 8px;overflow:hidden}
+.floor::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(45deg,#f2c522 0 14px,#1d1b18 14px 28px)}
+#forklift{background:none;border:0;padding:0;align-self:flex-end}
+#forklift svg{display:block;width:150px;height:auto}
+#forklift.drive{animation:drive 2.4s ease-in-out}
+@keyframes drive{40%{transform:translateX(min(60vw,600px))}50%{transform:translateX(min(60vw,600px)) scaleX(-1)}100%{transform:translateX(0) scaleX(-1)}}
+.boxes{display:flex;align-items:flex-end;gap:3px}
+.boxes i{display:block;width:46px;height:40px;background:#c9a467;border:2px solid #8a6a3a;position:relative}
+.boxes i::after{content:"";position:absolute;left:40%;width:20%;top:0;bottom:0;background:rgba(255,255,255,.45)}
+.boxes i:nth-child(2){height:62px}
+@media(max-width:600px){.drawer{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 8px 0}.bay{padding:46px 9px 0}.beam{margin:0 -9px}.folder .n{font-size:20px;white-space:nowrap}.folder .face{padding:10px}.folder .lab{margin:8px -10px;padding:6px 10px}}
 .folder{border:0;padding:0;background:none;position:relative;text-align:left;color:var(--ink);display:block;transition:transform .2s}
-.folder:nth-child(odd){transform:rotate(-.8deg)}.folder:nth-child(even){transform:rotate(.9deg)}
+.bay:nth-child(odd) .folder{transform:rotate(-.6deg)}.bay:nth-child(even) .folder{transform:rotate(.7deg)}
 .folder:hover{transform:translateY(-5px)}
 .folder .top{position:absolute;left:0;right:0;top:-18px;height:18px;transform:skewX(-35deg);transform-origin:0 100%;background:repeating-linear-gradient(#fff 0 2px,#ddd8c8 2px 3px);z-index:0}
 .folder .edge{position:absolute;top:0;right:-12.6px;width:12.6px;height:100%;transform:skewY(-55deg);transform-origin:0 0;background:repeating-linear-gradient(90deg,#fff 0 1.5px,#d6d0bd 1.5px 2.5px);z-index:0}
@@ -142,7 +160,7 @@ body.playing #quiz{display:block}body.playing #home{display:none}
 @keyframes flick{50%{opacity:.6}}
 #tlm h3{font:400 clamp(36px,8vw,76px)/1 "Permanent Marker",cursive;margin:0;color:#d33}
 #tlm p{font:400 18px "Courier Prime",monospace;max-width:520px;margin:14px auto}
-body.parkour .folder,body.parkour .memo,body.parkour .sticky,body.parkour .sign,body.parkour .obj{animation:park .7s cubic-bezier(.3,1.6,.5,1) 2}
+body.parkour .folder,body.parkour #forklift,body.parkour .memo,body.parkour .sticky,body.parkour .sign,body.parkour .obj{animation:park .7s cubic-bezier(.3,1.6,.5,1) 2}
 @keyframes park{40%{transform:translateY(-38px) rotate(8deg)}}
 .chili{position:fixed;left:0;right:0;bottom:-40%;height:40%;background:radial-gradient(circle at 20% 30%,#8a3a1a 5%,transparent 6%),radial-gradient(circle at 60% 50%,#6a2a10 4%,transparent 5%),radial-gradient(circle at 80% 20%,#a04a20 3%,transparent 4%),#9b3b17;border-radius:50% 50% 0 0/30px 30px 0 0;z-index:40;transition:bottom .8s ease-in;pointer-events:none}
 .chili.spill{bottom:-6%}
@@ -169,14 +187,15 @@ body.parkour .folder,body.parkour .memo,body.parkour .sticky,body.parkour .sign,
   </aside>
 </header>
 
-<section id="home">
-  <h2>Choisissez une rame</h2>
+<section id="home" class="wh">
+  <div class="whsign">Entrepôt de Scranton<small>Choisissez une rame : une saison par rame</small></div>
   <div class="drawer" id="drawer"></div>
+  <div class="floor"><button id="forklift" aria-label="Chariot élévateur"><svg viewBox="0 0 150 100"><rect x="118" y="6" width="7" height="80" fill="#5b5f66"/><rect x="128" y="6" width="5" height="80" fill="#44484d"/><rect x="118" y="80" width="32" height="5" fill="#333"/><path d="M20 50 L70 50 L78 20 L104 20 L110 50 L118 50 L118 80 L20 80Z" fill="#f2c522"/><path d="M78 20 L104 20 L110 50 L70 50Z" fill="#cfe3ef" opacity=".7"/><path d="M74 16 L108 16" stroke="#333" stroke-width="5"/><path d="M76 16 L68 50 M106 16 L114 50" stroke="#333" stroke-width="4"/><rect x="14" y="44" width="26" height="36" fill="#d9a816"/><rect x="20" y="58" width="98" height="5" fill="#c99a12"/><circle cx="42" cy="84" r="13" fill="#222"/><circle cx="42" cy="84" r="5" fill="#888"/><circle cx="100" cy="86" r="11" fill="#222"/><circle cx="100" cy="86" r="4" fill="#888"/></svg></button><div class="boxes" aria-hidden="true"><i></i><i></i><i></i></div></div>
 </section>
 
 <section id="quiz">
   <div class="memo" id="memo"></div>
-  <button class="back" id="back">← Retour à la réserve de papier</button>
+  <button class="back" id="back">← Retour à l'entrepôt</button>
 </section>
 
 <div class="desk" aria-label="Le bureau">
@@ -197,7 +216,7 @@ body.parkour .folder,body.parkour .memo,body.parkour .sticky,body.parkour .sign,
     chili de Kevin
   </button>
 </div>
-<details class="eggs" id="eggs"><summary>Dossier confidentiel : <span id="eggcount">0</span>/9 easter eggs trouvés</summary><ul id="egglist"></ul></details>
+<details class="eggs" id="eggs"><summary>Dossier confidentiel : <span id="eggcount">0</span>/10 easter eggs trouvés</summary><ul id="egglist"></ul></details>
 </div>
 
 <div id="pop" role="status" aria-live="polite"><span class="rec">REC</span><div class="who" id="popwho"></div><p id="poptxt"></p></div>
@@ -333,7 +352,8 @@ const EGGS=[
 ["parkour","PARKOUR !","Tapez le cri d'Andy, Dwight et Michael sur le toit."],
 ["bulb","L'ampoule grillée","Regardez bien la guirlande."],
 ["chili","Le chili de Kevin","Trois erreurs d'affilée. Ou un clic maladroit."],
-["bears","Bears. Beets. Battlestar Galactica.","Jim imitant Dwight : tapez « ours » ou « bears »."]
+["bears","Bears. Beets. Battlestar Galactica.","Jim imitant Dwight : tapez « ours » ou « bears »."],
+["forklift","Le chariot élévateur","Quelqu'un a laissé les clés dans l'entrepôt."]
 ];
 const egg=k=>{if(!store.eggs.includes(k)){store.eggs.push(k);save()}drawEggs()};
 const drawEggs=()=>{$("eggcount").textContent=store.eggs.length;$("egglist").innerHTML=EGGS.map(([k,n,h])=>store.eggs.includes(k)?`<li class="found">✓ ${n}</li>`:`<li>? ${h}</li>`).join("")};
@@ -353,7 +373,7 @@ const setDays=reset=>{const s=$("sign");if(reset){days=0;s.classList.remove("res
 
 /* écran d'accueil */
 const home=()=>{document.body.classList.remove("playing");g=null;
- $("drawer").innerHTML=S.map((s,k)=>{const b=store.best[k];return `<button class="folder" data-s="${k}" style="--w:${W[k]}" aria-label="Saison ${k+1} : ${s.t}"><span class="top"></span><span class="edge"></span><span class="sheet"></span><span class="face"><span class="brand">Dunder Mifflin</span><span class="lab"><span class="n">Saison ${k+1}</span><span class="t">${s.t}</span></span><span class="cnt">8 feuilles · 24 Schrute Bucks</span>${b!=null?`<span class="best">${b}/24</span>`:""}</span></button>`}).join("");snap()};
+ $("drawer").innerHTML=S.map((s,k)=>{const b=store.best[k];return `<div class="bay"><button class="folder" data-s="${k}" style="--w:${W[k]}" aria-label="Saison ${k+1} : ${s.t}"><span class="top"></span><span class="edge"></span><span class="sheet"></span><span class="face"><span class="brand">Dunder Mifflin</span><span class="lab"><span class="n">Saison ${k+1}</span><span class="t">${s.t}</span></span><span class="cnt">8 feuilles</span>${b!=null?`<span class="best">${b}/24</span>`:""}</span></button><span class="pallet"></span><span class="beam"></span></div>`}).join("");snap()};
 $("drawer").addEventListener("click",e=>{const f=e.target.closest(".folder");if(f)start(+f.dataset.s)});
 
 const start=s=>{g={s,i:0,res:[],phase:"type"};document.body.classList.add("playing");draw(true);scrollTo({top:0,behavior:"smooth"})};
@@ -431,6 +451,7 @@ $("teapot").addEventListener("click",()=>{egg("teapot");pop("Carte pliée, dans 
 $("pot").addEventListener("click",chili);
 document.addEventListener("click",e=>{if(e.target.closest("#deadbulb")){egg("bulb");pop("Michael Scott","Une ampoule est grillée. Qui est responsable ? … Toby. C'est sûrement Toby.")}});
 $("back").addEventListener("click",home);
+$("forklift").addEventListener("click",()=>{const f=$("forklift");f.classList.remove("drive");void f.offsetWidth;f.classList.add("drive");egg("forklift");pop("Darryl Philbin","Michael ! Vous n'avez pas le droit de conduire le chariot élévateur. On en a parlé à la formation sécurité.")});
 $("tlmclose").addEventListener("click",()=>$("tlm").classList.remove("show"));
 
 /* clavier : Konami et parkour hors champ */
