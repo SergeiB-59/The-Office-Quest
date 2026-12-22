@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Assemble le quiz en un seul fichier HTML, à ouvrir d'un double-clic sur PC.
 
-Usage : python3 tools/build-pc.py sortie.html [video.mp4]
-La vidéo, si elle est donnée, est intégrée dans le fichier pour la révélation finale.
+Usage : python3 tools/build-pc.py sortie.html [video.mp4] [musique.mp3]
+La vidéo et la musique du générique, si elles sont données, sont intégrées dans le fichier.
 """
 import base64, pathlib, re, sys
 
@@ -17,6 +17,9 @@ def script(m):
     if m.group(1) == "js/app.js" and len(sys.argv) > 2:
         data = base64.b64encode(pathlib.Path(sys.argv[2]).read_bytes()).decode()
         code = code.replace('const VIDEO_DATA=""', 'const VIDEO_DATA="data:video/mp4;base64,' + data + '"', 1)
+    if m.group(1) == "js/app.js" and len(sys.argv) > 3:
+        data = base64.b64encode(pathlib.Path(sys.argv[3]).read_bytes()).decode()
+        code = code.replace('MUSIC_DATA=""', 'MUSIC_DATA="data:audio/mpeg;base64,' + data + '"', 1)
     return "<script>\n" + code + "</script>"
 
 html = re.sub(r'<script src="(js/[a-z]+\.js)"></script>', script, html)

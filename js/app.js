@@ -50,7 +50,7 @@ const bucks=()=>$("bucks").textContent=store.bucks;
 const setDays=reset=>{const s=$("sign");if(reset){days=0;s.classList.remove("reset");void s.offsetWidth;s.classList.add("reset")}else days++;$("days").textContent=days};
 
 /* fichiers à placer à côté de la page (version PC) */
-const VIDEO_DATA="", VIDEO_FILE="michael-scott.mp4", MUSIC_FILE="generique.mp3";
+const VIDEO_DATA="", MUSIC_DATA="", VIDEO_FILE="michael-scott.mp4", MUSIC_FILE="generique.mp3";
 
 /* médias de la régie, gardés dans ce navigateur */
 const idb=(mode,fn)=>new Promise((res,rej)=>{try{const r=indexedDB.open("office-xmas",1);r.onupgradeneeded=()=>r.result.createObjectStore("m");r.onsuccess=()=>{const t=r.result.transaction("m",mode);const q=fn(t.objectStore("m"));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
@@ -72,7 +72,7 @@ const endIntro=()=>{clearTimeout(introT);$("intro").classList.add("gone");$("ski
 /* la musique : generique.mp3 à côté de la page, sinon celle chargée dans le mode admin */
 const musicReady=()=>new Promise(async res=>{const m=$("music");let done=false;const ok=()=>{if(!done){done=true;res(isFinite(m.duration)?m.duration:0)}};
  const tryBlob=async()=>{const b=mblob||await getMusic();if(b){if(murl)URL.revokeObjectURL(murl);murl=URL.createObjectURL(b);m.onerror=()=>{done=true;res(0)};m.src=murl}else{done=true;res(0)}};
- m.onloadedmetadata=ok;m.onerror=tryBlob;m.src=MUSIC_FILE;setTimeout(()=>{if(!done){done=true;res(0)}},2500)});
+ m.onloadedmetadata=ok;m.onerror=tryBlob;m.src=MUSIC_DATA||MUSIC_FILE;setTimeout(()=>{if(!done){done=true;res(0)}},2500)});
 const runIntro=async()=>{$("startintro").disabled=true;const m=$("music");const dur=await musicReady();$("startintro").disabled=false;
  $("intro").classList.add("run");m.volume=1;m.currentTime=0;if(dur)m.play().catch(()=>{});
  const base=SC.reduce((a,x)=>a+x[1],0),f=dur?dur/base:1;
