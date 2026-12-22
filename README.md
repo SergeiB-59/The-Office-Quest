@@ -27,6 +27,7 @@ Aussi : une salle de pause pour rejouer chaque mini-jeu (dont Flonkerton et Pret
 - `js/questions.js` : les 72 questions.
 - `js/minijeux.js` : les 7 mini-jeux.
 - `js/app.js` : générique, menu, quiz, fin.
+- Mode admin : bouton « Admin » en bas à droite (pour l'animateur de la soirée).
 - `tools/build-pc.py` : assemble tout en un seul fichier HTML pour PC, vidéo comprise : `python3 tools/build-pc.py quiz.html michael-scott.mp4`.
 
 La vidéo de fin n'est pas dans ce dépôt. Sans la version PC assemblée, elle se lit depuis `michael-scott.mp4` placé à côté de `index.html`, ou depuis le bouton « Régie » en bas de l'entrepôt.

@@ -101,7 +101,7 @@ $("drawer").addEventListener("click",e=>{const f=e.target.closest(".folder");if(
 
 const start=s=>{g={kind:"season",s,items:S[s].q.map((_,qi)=>[s,qi]),i:0,res:[],phase:"type"};begin()};
 const begin=()=>{document.body.classList.add("playing");draw(true);scrollTo({top:0,behavior:"smooth"})};
-const total=()=>g.res.reduce((a,b)=>a+(b||0),0);
+const total=()=>g.res.reduce((a,b)=>a+(b||0),0)+(g.bonus||0);
 
 /* une question */
 let shuffled=[],stopMJ=null;
@@ -212,6 +212,42 @@ document.addEventListener("keydown",e=>{
  if(kp===K.length){kp=0;egg("tlm");$("tlm").classList.add("show");$("tlmclose").focus()}
  if(e.key==="Escape")$("tlm").classList.remove("show");
  if(e.target.tagName!=="INPUT"&&e.key.length===1){buf=(buf+e.key.toLowerCase()).slice(-7);if(buf==="parkour"){buf="";parkour()}}});
+
+
+/* mode admin (animateur) : bouton en bas à droite */
+const hash=t=>{let h=2166136261;for(const ch of t)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;return h};
+const ADMIN_HASH=hash("michaelscott");
+let isAdmin=false;try{isAdmin=sessionStorage.getItem("office-admin")==="1"}catch(e){}
+const adm=$("admin");
+const admDraw=()=>{const run=g&&g.kind==="run",it=g&&g.items[g.i],q=it&&!it.mg&&g.i<g.items.length?cur():null;
+ $("admbody").innerHTML=!isAdmin?`<form id="admlogin"><label for="admpw">Mot de passe</label><input id="admpw" type="password" autocomplete="off"><button class="btn">Entrer</button><p id="admerr" class="admerr"></p></form>`:
+ `<p class="admsec">Aller à</p><div class="admrow"><button data-a="intro">Générique</button><button data-a="menu">Entrepôt</button><button data-a="endok">Fin, objectif atteint</button><button data-a="endko">Fin, objectif raté</button><button data-a="video">Vidéo de Michael</button></div>
+ <p class="admsec">Mini-jeux</p><div class="admrow">${Object.entries(MJ.G).map(([k,m])=>`<button data-mg="${k}">${m.t}</button>`).join("")}</div>
+ ${g&&g.i<g.items.length?`<p class="admsec">Partie en cours · étape ${g.i+1} sur ${g.items.length}${run?` · ${total()} / ${g.goal} Schrute Bucks`:""}</p>
+ ${q?`<p class="admans">Réponse : <b>${q[2]}</b></p>`:""}
+ <div class="admrow"><button data-a="skip">Passer l'étape</button>${q?`<button data-a="good">Compter juste (+3)</button>`:""}<button data-a="p1">+1 Schrute Buck</button><button data-a="p5">+5</button><button data-a="m1">−1</button><button data-a="m5">−5</button></div>`:""}
+ <p class="admsec">Soirée</p><div class="admrow"><button data-a="regie">Charger la vidéo</button><button data-a="reset">Remettre le solde à zéro</button><button data-a="logout">Quitter le mode admin</button></div>`;
+ $("admlogin")?.addEventListener("submit",e=>{e.preventDefault();if(hash(norm($("admpw").value).replace(/ /g,""))===ADMIN_HASH){isAdmin=true;try{sessionStorage.setItem("office-admin","1")}catch(x){}admDraw();pop("Michael Scott","Bienvenue dans le bureau du directeur régional.",2600)}else{$("admerr").textContent="Ce n'est pas le bon mot de passe. Dwight a été prévenu.";$("admpw").select()}});
+ setTimeout(()=>$("admpw")?.focus(),30)};
+const adjust=d=>{if(!g)return;g.bonus=(g.bonus||0)+d;store.bucks=Math.max(0,store.bucks+d);save();bucks();
+ const bar=document.querySelector(".goalbar i");if(bar&&g.goal){bar.style.width=Math.min(100,total()/g.goal*100)+"%";const sp=bar.parentElement.previousSibling;if(sp)sp.textContent=total()+" / "+g.goal+" Schrute Bucks"}snap()};
+const fakeRun=ok=>{const goal=goalOf(ch.f);g={kind:"run",items:[],i:0,res:[],goal,bonus:ok?goal:Math.floor(goal/2)}};
+$("admbtn").addEventListener("click",()=>{adm.hidden=false;admDraw()});
+$("admclose").addEventListener("click",()=>adm.hidden=true);
+adm.addEventListener("click",e=>{if(e.target===adm){adm.hidden=true;return}const b=e.target.closest("button[data-a],button[data-mg]");if(!b)return;const a=b.dataset.a;
+ if(b.dataset.mg){if(stopMJ){stopMJ();stopMJ=null}g={kind:"mg",items:[{mg:b.dataset.mg}],i:0,res:[],phase:"type"};adm.hidden=true;endIntro();begin();return}
+ if(a==="intro"){adm.hidden=true;home();$("intro").className="";$("skip").hidden=false;runIntro()}
+ if(a==="menu"){adm.hidden=true;endIntro();home()}
+ if(a==="endok"||a==="endko"){adm.hidden=true;endIntro();if(stopMJ){stopMJ();stopMJ=null}fakeRun(a==="endok");document.body.classList.add("playing");recruit()}
+ if(a==="video"){adm.hidden=true;endIntro();if(stopMJ){stopMJ();stopMJ=null}if(!$("reveal")){fakeRun(true);document.body.classList.add("playing");recruit()}reveal()}
+ if(a==="skip"&&g){adm.hidden=true;if(g.res[g.i]==null)g.res[g.i]=0;g.i++;g.phase="type";draw(true)}
+ if(a==="good"&&g){adm.hidden=true;if(g.phase==="done")return;finish(3)}
+ if(a==="p1")adjust(1);if(a==="p5")adjust(5);if(a==="m1")adjust(-1);if(a==="m5")adjust(-5);
+ if(a==="regie"){adm.hidden=true;$("vfile").click()}
+ if(a==="reset"){store.bucks=0;save();bucks();pop("Régie","Solde remis à zéro.",2000)}
+ if(a==="logout"){isAdmin=false;try{sessionStorage.removeItem("office-admin")}catch(x){}adm.hidden=true}
+ if(!adm.hidden)admDraw()});
+addEventListener("keydown",e=>{if(e.key==="Escape")adm.hidden=true});
 
 /* rechargement à chaud : on garde la partie en cours */
 function snap(){window.claude?.hot?.snapshot?.(()=>({g,bucks:store.bucks}))}

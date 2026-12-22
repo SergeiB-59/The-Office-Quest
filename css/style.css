@@ -174,7 +174,7 @@ body.parkour .folder,body.parkour #forklift,body.parkour .memo,body.parkour .sti
 .screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55));mix-blend-mode:multiply}
 .cap{position:absolute;left:5%;bottom:8%;font:400 clamp(18px,3.2vw,34px)/1.1 "Work Sans",sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.8);opacity:0;transition:opacity .3s}
 .cap.on{opacity:1}
-.skip{position:fixed;right:16px;bottom:16px;z-index:81;border:2px solid #f3f0e6;background:rgba(0,0,0,.5);color:#f3f0e6;padding:10px 16px;min-height:44px;font:700 15px "Courier Prime",monospace}
+.skip{position:fixed;right:16px;bottom:56px;z-index:81;border:2px solid #f3f0e6;background:rgba(0,0,0,.5);color:#f3f0e6;padding:10px 16px;min-height:44px;font:700 15px "Courier Prime",monospace}
 #intro.gone+.skip,.skip[hidden]{display:none}
 /* bon de commande */
 .order{background:var(--paper);max-width:880px;margin:16px auto 8px;padding:20px clamp(16px,3vw,30px);box-shadow:0 10px 18px rgba(0,0,0,.3);transform:rotate(-.4deg);position:relative}
@@ -241,3 +241,21 @@ body.parkour .folder,body.parkour #forklift,body.parkour .memo,body.parkour .sti
 .gifts button:disabled{opacity:.6;cursor:default}
 .gifts button:not(:disabled):hover{transform:translateY(-3px)}
 @media(max-width:600px){.gifts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* mode admin */
+#admbtn{position:fixed;right:12px;bottom:12px;z-index:85;border:1px solid rgba(0,0,0,.35);background:rgba(255,255,255,.55);color:var(--ink);font:700 12px "Courier Prime",monospace;padding:6px 10px;min-height:32px;opacity:.55}
+#admbtn:hover,#admbtn:focus-visible{opacity:1}
+#admin{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.5);display:grid;place-items:end;padding:12px}
+#admin[hidden]{display:none}
+.admbox{width:min(460px,100%);max-height:calc(100vh - 24px);overflow:auto;background:var(--paper);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.5);border-top:8px solid var(--red)}
+.admhead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:2px solid var(--ink)}
+.admhead button{border:0;background:none;font-size:20px;min-width:44px;min-height:44px}
+#admbody{padding:10px 14px 16px}
+#admbody form{display:grid;gap:8px}
+#admbody label,.admsec{font:700 14px "Courier Prime",monospace;margin:12px 0 6px}
+#admbody input{font:16px "Courier Prime",monospace;padding:10px;border:2px solid var(--ink);min-height:44px}
+.admerr{color:var(--red);margin:0;min-height:1.2em}
+.admrow{display:flex;flex-wrap:wrap;gap:6px}
+.admrow button{border:2px solid var(--ink);background:#fff;color:var(--ink);padding:8px 10px;min-height:40px;font:600 14px "Work Sans",sans-serif}
+.admrow button:hover{background:var(--note)}
+.admans{background:#fff7d1;padding:8px 10px;margin:0 0 8px}
