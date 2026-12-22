@@ -63,8 +63,9 @@ $("mfile").addEventListener("change",async()=>{const f=$("mfile").files[0];if(!f
  try{await idb("readwrite",st=>st.put(f,"music"));pop("Régie","Musique « "+f.name+" » chargée. Le générique se calera dessus.",4000)}catch(e){pop("Régie","Musique chargée pour cette session.",4000)}});
 
 /* le générique (plans dans js/generique.js) */
-const SC=GENERIQUE;
-$("cam").innerHTML=SC.map(([,,svg],k)=>`<div class="scene" data-k="${k}"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${svg}</svg></div>`).join("");
+const SC=GENERIQUE.SC;
+$("cam").innerHTML=SC.map(([,,mv,svg],k)=>`<div class="scene m-${mv}" data-k="${k}"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${svg}</svg></div>`).join("");
+if(GENERIQUE.grain)$("grain").style.backgroundImage=`url(${GENERIQUE.grain})`;
 let introT=null,mblob=null,murl=null;
 const getMusic=()=>idb("readonly",st=>st.get("music")).catch(()=>null);
 const endIntro=()=>{clearTimeout(introT);$("intro").classList.add("gone");$("skip").hidden=true;const m=$("music");if(!m.paused){let v=m.volume;const f=setInterval(()=>{v-=.1;if(v<=0){m.pause();clearInterval(f)}else m.volume=v},120)}};
@@ -75,8 +76,8 @@ const musicReady=()=>new Promise(async res=>{const m=$("music");let done=false;c
 const runIntro=async()=>{$("startintro").disabled=true;const m=$("music");const dur=await musicReady();$("startintro").disabled=false;
  $("intro").classList.add("run");m.volume=1;m.currentTime=0;if(dur)m.play().catch(()=>{});
  const base=SC.reduce((a,x)=>a+x[1],0),f=dur?dur/base:1;
- let k=0;const step=()=>{document.querySelectorAll(".scene").forEach(e=>e.classList.toggle("on",+e.dataset.k===k));const c=$("cap");c.classList.remove("on");c.textContent=SC[k][0];if(SC[k][0])setTimeout(()=>c.classList.add("on"),250);
-  const d=SC[k][1]*f*1000;k++;introT=setTimeout(k<SC.length?step:endIntro,d)};step()};
+ let k=0;const step=()=>{document.querySelectorAll(".scene").forEach(e=>e.classList.toggle("on",+e.dataset.k===k));const c=$("cap");c.classList.remove("on");c.innerHTML=SC[k][0];if(SC[k][0])setTimeout(()=>c.classList.add("on"),120);
+  const d=SC[k][1]*f*1000;document.querySelectorAll(".scene").forEach(e=>e.style.setProperty("--d",d+"ms"));k++;introT=setTimeout(k<SC.length?step:endIntro,d)};step()};
 $("startintro").addEventListener("click",runIntro);$("skip").addEventListener("click",endIntro);
 
 /* bon de commande */

@@ -168,11 +168,12 @@ body.parkour .folder,body.parkour #forklift,body.parkour .memo,body.parkour .sti
 .cam{position:absolute;inset:-4%;animation:hand 3.2s ease-in-out infinite alternate}
 @keyframes hand{0%{transform:translate(0,0) rotate(0)}30%{transform:translate(-6px,4px) rotate(-.3deg)}70%{transform:translate(5px,-3px) rotate(.25deg)}100%{transform:translate(-3px,2px) rotate(0)}}
 .scene{position:absolute;inset:0;opacity:0}
-.scene.on{opacity:1;animation:zoom 2.4s linear forwards}
+.scene.on{opacity:1;animation:var(--mv,zoom) var(--d,2.4s) cubic-bezier(.3,0,.7,1) forwards}
 .scene svg{width:100%;height:100%;display:block}
 @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 .screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55));mix-blend-mode:multiply}
-.cap{position:absolute;left:5%;bottom:8%;font:400 clamp(18px,3.2vw,34px)/1.1 "Work Sans",sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.8);opacity:0;transition:opacity .3s}
+.cap{position:absolute;right:20%;bottom:9%;text-align:right;font:700 clamp(18px,3.4vw,44px)/1.05 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);opacity:0;transition:opacity .12s}
+.cap small{display:block;font-size:.6em;font-weight:400;letter-spacing:.02em;text-transform:none;margin-bottom:.2em}
 .cap.on{opacity:1}
 .skip{position:fixed;right:16px;bottom:56px;z-index:81;border:2px solid #f3f0e6;background:rgba(0,0,0,.5);color:#f3f0e6;padding:10px 16px;min-height:44px;font:700 15px "Courier Prime",monospace}
 #intro.gone+.skip,.skip[hidden]{display:none}
@@ -271,3 +272,31 @@ body.parkour .folder,body.parkour #forklift,body.parkour .memo,body.parkour .sti
 .scene.on .g-blink{animation:blink .6s infinite steps(1)}
 .scene.on .g-ream{animation:gream .5s cubic-bezier(.5,0,.7,1.4) both}
 @keyframes gream{from{transform:translateY(-700px)}}
+
+.m-pan-l{--mv:panl}.m-pan-r{--mv:panr}.m-push{--mv:push}.m-snap{--mv:snap}.m-still{--mv:still}.m-drift{--mv:drift}.m-slide{--mv:slide}
+@keyframes drift{from{transform:scale(1.08) translate(1.5%,.6%)}to{transform:scale(1.1) translate(-1.5%,-.6%)}}
+@keyframes slide{from{transform:translateX(6%)}to{transform:translateX(-14%)}}
+@keyframes panl{from{transform:scale(1.12) translateX(4%)}to{transform:scale(1.12) translateX(-4%)}}
+@keyframes panr{from{transform:scale(1.12) translateX(-4%)}to{transform:scale(1.12) translateX(4%)}}
+@keyframes push{from{transform:scale(1)}to{transform:scale(1.14)}}
+@keyframes snap{0%{transform:scale(1)}12%{transform:scale(1.22)}100%{transform:scale(1.26)}}
+@keyframes still{from{transform:scale(1.04)}to{transform:scale(1.06)}}
+.grade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,236,190,.10),rgba(40,70,60,.12));mix-blend-mode:multiply}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.55;animation:grain .5s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-7%,4%)}50%{transform:translate(5%,-6%)}75%{transform:translate(-3%,8%)}}
+.scene.on .g-over{animation:gover 2.4s linear forwards}
+@keyframes gover{from{transform:translateY(-900px)}to{transform:translateY(700px)}}
+.scene.on .g-shred{animation:gshred 2s linear forwards}
+@keyframes gshred{to{transform:translateY(150px)}}
+.g-hl{transform-box:fill-box;transform-origin:0 50%}
+.scene.on .g-hl{animation:ghl 1.4s ease-out both}
+@keyframes ghl{from{transform:scaleX(0) rotate(-4deg)}to{transform:scaleX(1) rotate(-4deg)}}
+.scene.on .g-bag{animation:gbag 1.6s cubic-bezier(.2,1.2,.5,1) both}
+@keyframes gbag{from{transform:translate(120px,300px)}}
+.g-fix{transform-box:fill-box;transform-origin:50% 100%}
+.scene.on .g-fix{animation:gfix 1.6s ease-in-out both}
+@keyframes gfix{from{transform:rotate(-12deg)}60%{transform:rotate(2deg)}to{transform:rotate(0)}}
+
+.scene.on .g-fence{animation:gfence var(--d,1.5s) ease-in both}
+.g-fence{filter:blur(7px)}
+@keyframes gfence{from{transform:translateX(0);opacity:.95}to{transform:translateX(-300px);opacity:.5}}
