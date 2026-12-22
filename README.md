@@ -10,9 +10,23 @@ Un quiz de Noël sur *The Office* (US) : 9 saisons, 8 questions par saison, du n
 
 Une seule page, sans installation : ouvrez `index.html` dans un navigateur.
 
-## Déroulé
+## Déroulé d'une partie (20 à 25 minutes)
 
 1. Générique d'ouverture (bouton pour le passer). Un fichier `generique.mp3` placé à côté de la page sert de musique, s'il existe.
-2. Entrepôt : bon de commande (durée courte, moyenne ou longue et difficulté Kevin, Jim ou Dwight), ou une rame pour jouer une seule saison.
-3. Objectif de Schrute Bucks à atteindre.
-4. Fin : Michael Scott vous recrute, puis dévoile un message vidéo. La vidéo se lit depuis `michael-scott.mp4` placé à côté de la page, ou depuis le bouton « Régie » en bas de l'entrepôt. Elle n'est pas versionnée dans ce dépôt.
+2. Entrepôt : bon de commande avec la difficulté (Kevin, Jim ou Dwight).
+3. 18 questions, deux par saison, et 5 mini-jeux glissés entre les saisons : basket dans l'entrepôt, Yankee Swap, logo DVD, massage cardiaque, chili de Kevin.
+4. Objectif de Schrute Bucks : chaque question rapporte jusqu'à 3, chaque mini-jeu jusqu'à 9.
+5. Fin : Michael Scott vous recrute, puis dévoile un message vidéo.
+
+Aussi : une salle de pause pour rejouer chaque mini-jeu (dont Flonkerton et Pretzel Day), et une rame par saison pour jouer les 8 questions d'une saison.
+
+## Fichiers
+
+- `index.html` : la page.
+- `css/style.css` : le style.
+- `js/questions.js` : les 72 questions.
+- `js/minijeux.js` : les 7 mini-jeux.
+- `js/app.js` : générique, menu, quiz, fin.
+- `tools/build-pc.py` : assemble tout en un seul fichier HTML pour PC, vidéo comprise : `python3 tools/build-pc.py quiz.html michael-scott.mp4`.
+
+La vidéo de fin n'est pas dans ce dépôt. Sans la version PC assemblée, elle se lit depuis `michael-scott.mp4` placé à côté de `index.html`, ou depuis le bouton « Régie » en bas de l'entrepôt.
