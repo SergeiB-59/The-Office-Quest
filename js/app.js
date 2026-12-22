@@ -68,15 +68,19 @@ $("cam").innerHTML=SC.map(([,,mv,svg],k)=>`<div class="scene m-${mv}" data-k="${
 if(GENERIQUE.grain)$("grain").style.backgroundImage=`url(${GENERIQUE.grain})`;
 let introT=null,mblob=null,murl=null;
 const getMusic=()=>idb("readonly",st=>st.get("music")).catch(()=>null);
-const endIntro=()=>{clearTimeout(introT);$("intro").classList.add("gone");$("skip").hidden=true;const m=$("music");if(!m.paused){let v=m.volume;const f=setInterval(()=>{v-=.1;if(v<=0){m.pause();clearInterval(f)}else m.volume=v},120)}};
+const endIntro=()=>{clearTimeout(introT);cancelAnimationFrame(animRaf);$("intro").classList.add("gone");$("skip").hidden=true;const m=$("music");if(!m.paused){let v=m.volume;const f=setInterval(()=>{v-=.1;if(v<=0){m.pause();clearInterval(f)}else m.volume=v},120)}};
 /* la musique : generique.mp3 à côté de la page, sinon celle chargée dans le mode admin */
 const musicReady=()=>new Promise(async res=>{const m=$("music");let done=false;const ok=()=>{if(!done){done=true;res(isFinite(m.duration)?m.duration:0)}};
  const tryBlob=async()=>{const b=mblob||await getMusic();if(b){if(murl)URL.revokeObjectURL(murl);murl=URL.createObjectURL(b);m.onerror=()=>{done=true;res(0)};m.src=murl}else{done=true;res(0)}};
  m.onloadedmetadata=ok;m.onerror=tryBlob;m.src=MUSIC_DATA||MUSIC_FILE;setTimeout(()=>{if(!done){done=true;res(0)}},2500)});
+/* les personnages bougent pendant leur plan, au rythme de la musique */
+let animRaf=0;
+const animScene=(k,f)=>{cancelAnimationFrame(animRaf);const S=SC[k];if(!S||!S[4]||!GENERIQUE.rig)return;const el=document.querySelector(`.scene[data-k="${k}"]`);const run=GENERIQUE.rig(el,S[4](S[1]));const t0=performance.now();
+ const fr=now=>{const t=Math.min((now-t0)/1000/f,S[1]);run(t);if(t<S[1])animRaf=requestAnimationFrame(fr)};run(0);animRaf=requestAnimationFrame(fr)};
 const runIntro=async()=>{$("startintro").disabled=true;const m=$("music");const dur=await musicReady();$("startintro").disabled=false;
  $("intro").classList.add("run");m.volume=1;m.currentTime=0;if(dur)m.play().catch(()=>{});
  const base=SC.reduce((a,x)=>a+x[1],0),f=dur?dur/base:1;
- let k=0;const step=()=>{document.querySelectorAll(".scene").forEach(e=>e.classList.toggle("on",+e.dataset.k===k));const c=$("cap");c.classList.remove("on");c.innerHTML=SC[k][0];if(SC[k][0])setTimeout(()=>c.classList.add("on"),120);
+ let k=0;const step=()=>{document.querySelectorAll(".scene").forEach(e=>e.classList.toggle("on",+e.dataset.k===k));animScene(k,f);const c=$("cap");c.classList.remove("on");c.innerHTML=SC[k][0];if(SC[k][0])setTimeout(()=>c.classList.add("on"),120);
   const d=SC[k][1]*f*1000;document.querySelectorAll(".scene").forEach(e=>e.style.setProperty("--d",d+"ms"));k++;introT=setTimeout(k<SC.length?step:endIntro,d)};step()};
 $("startintro").addEventListener("click",runIntro);$("skip").addEventListener("click",endIntro);
 

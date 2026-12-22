@@ -29,6 +29,7 @@ Aussi : une salle de pause pour rejouer chaque mini-jeu (dont Flonkerton et Pret
 - `js/generique.js` : les plans du générique (musique : `generique.mp3` à côté de la page, ou « Charger la musique du générique » dans le mode admin).
 - `js/app.js` : générique, menu, quiz, fin.
 - Mode admin : bouton « Admin » en bas à droite (pour l'animateur de la soirée).
+- `js/persos.js` : les six personnages du générique, dessinés et articulés, avec les gestes de chaque plan.
 - `tools/build-pc.py` : assemble tout en un seul fichier HTML pour PC, vidéo comprise : `python3 tools/build-pc.py quiz.html michael-scott.mp4`.
 
 La vidéo de fin est `michael-scott.mp4`, à côté de `index.html` (compressée pour le web, 41 s). Le bouton « Régie » en bas de l'entrepôt permet d'en charger une autre.
