@@ -98,10 +98,37 @@ $("diff").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b){ch
 const pickRun=(per,lv)=>{const pref={1:[1,2,3],2:[2,1,3],3:[3,2,1]}[lv],out=[];
  S.forEach((s,si)=>{const got=[];for(const L of pref){const pool=s.q.map((q,qi)=>[q,qi]).filter(([q])=>q[0]===L).sort(()=>Math.random()-.5);for(const [,qi] of pool)if(got.length<per)got.push(qi)}
   got.sort((a,b)=>s.q[a][0]-s.q[b][0]||a-b).forEach(qi=>out.push([si,qi]));if(MINI[si])out.push({mg:MINI[si]})});return out};
-$("go").addEventListener("click",()=>{g={kind:"run",items:pickRun(PER,DIF[ch.f][1]),goal:goalOf(ch.f),i:0,res:[],phase:"type"};begin()});
+$("go").addEventListener("click",()=>{const items=pickRun(PER,DIF[ch.f][1]);g={kind:"run",items,goal:goalOf(ch.f),i:0,res:[],phase:"type",tape:0,nt:items.filter(x=>x.mg).length,act:0};begin()});
+
+/* ---------- fil rouge : la cassette de Michael, en trois actes ---------- */
+const ACTS=[["Étape 1","L'entretien préliminaire","Le comité de recrutement de Dunder Mifflin Scranton vous reçoit. Michael a insisté pour être, à lui seul, tout le comité."],
+ ["Étape 2","Les tests pratiques","Questions techniques et mises en situation. Dwight évalue. Il a un chronomètre et un dossier à votre nom."],
+ ["Étape 3","L'entretien final","Dernière ligne droite avant la décision du directeur régional. La salle de réunion est réservée, et quelqu'un a sorti la télé sur son chariot."]];
+const TEASE=[["Dwight Schrute","Premier morceau. J'ai cassé la cassette pour garantir l'impartialité du recrutement. Personne ne doit voir la vidéo avant la décision finale. Moi non plus. Surtout moi."],
+ ["Pam Beesly","Michael a tourné sa vidéo de recrutement trois fois. Il a accroché des guirlandes partout et il a demandé à Oscar comment on dit « joyeux Noël » en français."],
+ ["Jim Halpert","J'ai vu un bout de la vidéo. Je ne dirai rien. Mais ce n'est pas une vidéo de recrutement comme les autres. (regarde la caméra)"],
+ ["Kevin Malone","Michael dit que c'est son meilleur film depuis Threat Level Midnight. Il a pleuré en la regardant. Deux fois."],
+ ["Michael Scott","La cassette est complète. Mais je ne la mets pas dans le magnétoscope avant la fin de votre entretien final. Ce qu'il y a dessus, je ne l'ai jamais dit à personne. Même pas à Jan."]];
+const actOf=i=>{const n=g.items.length;return i<n/3?0:i<2*n/3?1:2};
+/* cassette en N morceaux : les morceaux gagnés sont pleins, les autres en pointillé */
+let tapeId=0;const tapeSVG=(got,N,cls="")=>{N=Math.max(N,1);const w=150/N;let p="";
+ for(let k=0;k<N;k++){const x=5+k*w,on=k<got;p+=`<g class="tp${on?" on":""}" style="--k:${k}"><path d="M${x} 6 h${w-1.5} v66 h${-(w-1.5)}z" fill="${on?"#2b2622":"none"}" stroke="${on?"#120f0d":"#8a7f70"}" stroke-width="2" ${on?"":'stroke-dasharray="4 3"'}/></g>`}
+ const id="tc"+(++tapeId);return `<svg class="vhs ${cls}" viewBox="0 0 160 78" aria-label="Cassette : ${got} morceau${got>1?"x":""} sur ${N}"><clipPath id="${id}"><rect x="0" y="0" width="${5+got*w}" height="78"/></clipPath>${p}
+ <g clip-path="url(#${id})"><rect x="30" y="14" width="100" height="22" rx="3" fill="#efe6cf"/><text x="80" y="29" font-size="10" text-anchor="middle" font-family="Permanent Marker,cursive" fill="#c0262d">POUR TOI — M.S.</text>
+ <rect x="42" y="44" width="76" height="20" rx="10" fill="#151210" stroke="#5c534a"/><circle cx="56" cy="54" r="7" fill="#d9d2c4"/><circle cx="104" cy="54" r="7" fill="#d9d2c4"/><circle cx="56" cy="54" r="2.5" fill="#151210"/><circle cx="104" cy="54" r="2.5" fill="#151210"/></g></svg>`};
+/* carton plein écran dans le mémo */
+const card=(html,btn,cb,cls="")=>{if(stopMJ){stopMJ();stopMJ=null}const m=$("memo");m.innerHTML=`<div class="actcard ${cls}">${html}<div class="foot" style="justify-content:center"><button class="btn" id="cont">${btn}</button></div></div>`;
+ m.classList.remove("drop");void m.offsetWidth;m.classList.add("drop");$("cont").addEventListener("click",cb);$("cont").focus({preventScroll:true});scrollTo({top:0,behavior:"smooth"});snap()};
+const setAct=a=>{document.body.classList.remove("act1","act2","act3");if(a!=null)document.body.classList.add("act"+(a+1))};
+const actCard=a=>{const [n,t,d]=ACTS[a];setAct(a);
+ const intro=a===0?`<p class="mlet">« Bienvenue dans le processus de recrutement de Dunder Mifflin Scranton. C'est Michael. À la fin, je vous ai préparé une vidéo de recrutement, avec un petit quelque chose pour Noël. Le problème, c'est que Dwight a cassé la cassette en ${g.nt} morceaux “pour garantir l'impartialité”. Chaque épreuve pratique vous en rend un. »</p>`:"";
+ card(`<p class="actn">${n}</p><h2 class="actt">${t}</h2>${intro}<p class="actd">${d}</p>${tapeSVG(g.tape,g.nt)}<p class="actd small">${g.tape} morceau${g.tape>1?"x":""} de cassette sur ${g.nt}</p>`,a===0?"Commencer l'entretien →":"Passer à l'étape suivante →",()=>{g.act=a+1;draw(true)},"a"+(a+1))};
+const pieceCard=()=>{const k=g.tape-1,[who,txt]=TEASE[Math.min(k,TEASE.length-1)],N=g.nt;
+ card(`<p class="actn">Morceau ${g.tape} sur ${N} récupéré</p>${tapeSVG(g.tape,N,"pulse")}<blockquote class="tease"><b>${who}</b>${txt}</blockquote>`,g.tape>=N?(g.i>=g.items.length?"Recevoir la décision de Michael →":"Plus que quelques questions →"):"Continuer →",()=>draw(true))};
+
 
 /* écran d'accueil */
-const home=()=>{if(stopMJ){stopMJ();stopMJ=null}document.body.classList.remove("playing");g=null;order();
+const home=()=>{if(stopMJ){stopMJ();stopMJ=null}setAct(null);document.body.classList.remove("playing");g=null;order();
  $("drawer").innerHTML=S.map((s,k)=>{const b=store.best[k];return `<div class="bay"><button class="folder" data-s="${k}" style="--w:${W[k]}" aria-label="Saison ${k+1} : ${s.t}"><span class="top"></span><span class="edge"></span><span class="sheet"></span><span class="face"><span class="brand">Dunder Mifflin</span><span class="lab"><span class="n">Saison ${k+1}</span><span class="t">${s.t}</span></span><span class="cnt">8 feuilles</span>${b!=null?`<span class="best">${b}/24</span>`:""}</span></button><span class="pallet"></span><span class="beam"></span></div>`}).join("");snap()};
 $("drawer").addEventListener("click",e=>{const f=e.target.closest(".folder");if(f)start(+f.dataset.s)});
 
@@ -112,12 +139,13 @@ const total=()=>g.res.reduce((a,b)=>a+(b||0),0)+(g.bonus||0);
 /* une question */
 let shuffled=[],stopMJ=null;
 const draw=anim=>{const m=$("memo"),n=g.items.length;if(stopMJ){stopMJ();stopMJ=null}
- if(g.i>=n)return g.kind==="run"?recruit():g.kind==="mg"?home():verdict();
+ if(g.i>=n){setAct(null);return g.kind==="run"?recruit():g.kind==="mg"?home():verdict()}
+ if(g.kind==="run"&&g.act!=null&&actOf(g.i)>=g.act)return actCard(actOf(g.i));
  const dots=`<div class="dots">${g.items.map((it,k)=>`<i class="${it.mg?"mg ":""}${g.res[k]==null?"":it.mg?(g.res[k]>=6?"ok":g.res[k]>=3?"half":"ko"):g.res[k]===3?"ok":g.res[k]===1?"half":"ko"}${k===g.i?" cur":""}"></i>`).join("")}</div>`;
- const gb=g.kind==="run"?`<span>But :</span><span>${total()} / ${g.goal} Schrute Bucks<span class="goalbar"><i style="width:${Math.min(100,total()/g.goal*100)}%"></i></span></span>`:"";
+ const gb=g.kind==="run"?`<span>But :</span><span>${total()} / ${g.goal} Schrute Bucks<span class="goalbar"><i style="width:${Math.min(100,total()/g.goal*100)}%"></i></span></span><span>Cassette :</span><span class="tapemini">${tapeSVG(g.tape,g.nt)}</span>`:"";
  if(g.items[g.i].mg){m.innerHTML=`<div class="memohead"><span>Objet :</span><span>Mini-jeu${g.kind==="run"?` · étape ${g.i+1} sur ${n}`:""}</span>${gb}</div><div id="mjzone"></div><div class="foot">${g.kind==="run"?dots:""}</div>`;
   if(anim){m.classList.remove("drop");void m.offsetWidth;m.classList.add("drop")}
-  stopMJ=MJ.mount($("mjzone"),g.items[g.i].mg,sc=>{g.res[g.i]=sc;store.bucks+=sc;save();bucks();if(sc>=6)confetti();if(g.kind==="run"&&total()>=g.goal&&total()-sc<g.goal)pop("Dwight Schrute","Objectif atteint. Je le note dans votre dossier. Au crayon. Pour l'instant.",3800);g.i++;g.phase="type";draw(true);scrollTo({top:0,behavior:"smooth"});snap()});snap();return}
+  stopMJ=MJ.mount($("mjzone"),g.items[g.i].mg,sc=>{g.res[g.i]=sc;store.bucks+=sc;save();bucks();if(sc>=6)confetti();if(g.kind==="run"&&total()>=g.goal&&total()-sc<g.goal)pop("Dwight Schrute","Objectif atteint. Je le note dans votre dossier. Au crayon. Pour l'instant.",3800);g.i++;g.phase="type";if(g.kind==="run"&&g.nt){g.tape++;setTimeout(pieceCard,900)}else{draw(true);scrollTo({top:0,behavior:"smooth"})}snap()});snap();return}
  const [si]=g.items[g.i];const [lv,q,ans,al,wrong,fact]=cur();
  shuffled=[ans,...wrong].map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
  m.innerHTML=`<div class="memohead"><span>À :</span><span>Vous</span><span>De :</span><span>Comité des fêtes</span><span>Objet :</span><span>Saison ${si+1} · question ${g.i+1} sur ${n} · <span class="lvl l${lv}">niveau ${LV[lv]}</span></span>${gb}</div>
@@ -184,16 +212,27 @@ const recruit=()=>{const tot=total(),ok=tot>=g.goal,max=MAX;
  <p><b>${tot} Schrute Buck${tot>1?"s":""}</b> sur ${max} possibles. Il en fallait ${g.goal}.</p>
  <p>${ok?"Je ne vais pas tourner autour du pot : vous êtes la meilleure recrue que cette agence ait vue depuis… moi. Bienvenue chez Dunder Mifflin Scranton. Votre poste : assistant du directeur régional. Ne le dites pas à Dwight.":"Techniquement, c'est raté. Mais ici, on ne regarde pas les chiffres, on regarde le cœur. Et puis Toby est toujours là, alors j'ai besoin d'alliés. Vous êtes embauché quand même. Votre poste : stagiaire au comité des fêtes."}</p>
  <p class="sig">Michael Scott</p></div></div>
- <div class="foot" style="justify-content:center"><button class="btn alt" id="reveal">Michael vous a laissé un message vidéo ▶</button></div>
- <div id="tvzone"></div>
+ <div class="confroom"><p class="actn">Salle de réunion</p><p class="actd">Michael vous a laissé sa vidéo de recrutement. La cassette est recollée. À vous de la mettre dans le magnétoscope.</p>
+ <div id="tvzone"><div class="tv"><div class="crt" id="screen"><span class="av">AV 1</span></div><span class="tvbrand">Sanyo</span></div>
+ <div class="vcr"><span class="slot"></span><span class="led" id="led"></span><span class="clock">--:--</span></div><div class="tvcart"><i></i><i></i></div></div>
+ <button class="cass" id="reveal" aria-label="Insérer la cassette dans le magnétoscope">${tapeSVG(g.nt||5,g.nt||5,"join")}<span>Cliquez pour insérer la cassette</span></button></div>
  <div class="foot" style="justify-content:center"><button class="btn" id="again">Nouvelle partie</button></div>`;
- $("again").addEventListener("click",home);$("reveal").addEventListener("click",reveal);
- setTimeout(()=>{if($("reveal")&&!$("reveal").disabled)reveal()},3200);if(ok)confetti();pop("Michael Scott",ok?"Vous êtes embauché ! Et pas comme Ryan, l'intérimaire. Pour de vrai.":"Je vous embauche quand même. Ne dites rien à Jan.",4200);
+ $("again").addEventListener("click",home);$("reveal").addEventListener("click",insert);
+ if(ok)confetti();pop("Michael Scott",ok?"Vous êtes embauché ! Et pas comme Ryan, l'intérimaire. Pour de vrai.":"Je vous embauche quand même. Ne dites rien à Jan.",4200);
  $("memo").scrollIntoView({behavior:"smooth",block:"start"});snap()};
-const reveal=async()=>{$("reveal").disabled=true;const z=$("tvzone");
- z.innerHTML=`<div class="tv"><video id="vid" controls playsinline></video></div><div class="tvcart"></div>`;
- const v=$("vid");const fallback=async()=>{const b=vblob||await getVideo();if(b){v.onerror=null;v.src=URL.createObjectURL(b);v.play().catch(()=>{})}else z.innerHTML=`<div class="tv"><div class="ph">La cassette n'est pas dans le magnétoscope.<br>Placez « ${VIDEO_FILE} » à côté de la page, ou chargez-la avec le bouton Régie en bas de l'entrepôt.</div></div><div class="tvcart"></div>`};
- v.onerror=fallback;v.src=VIDEO_DATA||VIDEO_FILE;v.play().catch(()=>{});$("reveal").textContent="Le message de Michael ▼";z.scrollIntoView({behavior:"smooth",block:"center"})};
+/* la cassette glisse dans le magnétoscope, la télé s'allume */
+const insert=()=>{const c=$("reveal");if(!c||c.disabled)return;c.disabled=true;
+ const v=document.createElement("video");v.id="vid";v.controls=true;v.setAttribute("playsinline","");v.preload="auto";v.src=VIDEO_DATA||VIDEO_FILE;v.style.display="none";$("screen").append(v);const pp=v.play();if(pp)pp.then(()=>{if(vPending===v)v.pause()}).catch(()=>{});vPending=v;
+ const s=c.getBoundingClientRect(),t=document.querySelector(".vcr .slot").getBoundingClientRect();
+ c.style.setProperty("--dx",(t.left+t.width/2-(s.left+s.width/2))+"px");c.style.setProperty("--dy",(t.top+t.height/2-(s.top+s.height/2))+"px");c.classList.add("in");
+ setTimeout(()=>{$("led").classList.add("on");document.querySelector(".vcr .clock").textContent="PLAY";$("screen").classList.add("static")},950);
+ setTimeout(reveal,1900)};
+let vPending=null;
+const reveal=async()=>{const z=$("tvzone");if($("reveal"))$("reveal").disabled=true;
+ if(!$("screen"))z.innerHTML=`<div class="tv"><div class="crt" id="screen"></div><span class="tvbrand">Sanyo</span></div><div class="vcr"><span class="slot"></span><span class="led on" id="led"></span><span class="clock">PLAY</span></div><div class="tvcart"><i></i><i></i></div>`;
+ const sc=$("screen");sc.classList.remove("static");[...sc.children].forEach(e=>{if(e!==vPending)e.remove()});const vv=vPending||Object.assign(document.createElement("video"),{id:"vid",controls:true});vv.setAttribute("playsinline","");vPending=null;vv.style.display="";vv.currentTime=0;sc.append(vv);
+ const v=$("vid");const fallback=async()=>{const b=vblob||await getVideo();if(b){v.onerror=null;v.src=URL.createObjectURL(b);v.play().catch(()=>{})}else sc.innerHTML=`<div class="ph">La cassette est vide.<br>Placez « ${VIDEO_FILE} » à côté de la page, ou chargez-la avec le bouton Admin en bas à droite.</div>`};
+ v.onerror=fallback;if(!v.src)v.src=VIDEO_DATA||VIDEO_FILE;if(v.error)fallback();v.play().catch(()=>{});z.scrollIntoView({behavior:"smooth",block:"center"})};
 
 /* animations */
 const punch=()=>{const r=$("stamp").getBoundingClientRect();for(let k=0;k<10;k++){const p=document.createElement("i");p.className="hp";p.style.left=r.left+r.width/2+"px";p.style.top=r.top+r.height/2+"px";p.style.setProperty("--x",(Math.random()*240-120)+"px");p.style.setProperty("--y",(Math.random()*-160-20)+"px");document.body.append(p);setTimeout(()=>p.remove(),1700)}};

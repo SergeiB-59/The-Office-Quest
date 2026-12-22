@@ -201,10 +201,32 @@ body.parkour .folder,body.parkour #forklift,body.parkour .memo,body.parkour .sti
 .recruit svg{width:100%;height:auto}
 .recruit .sig{font:400 28px "Permanent Marker",cursive;color:var(--blue);margin:6px 0 0}
 .recruit h3{font:400 clamp(28px,5vw,40px)/1.05 "Permanent Marker",cursive;margin:0 0 10px}
-.tv{margin:24px auto 0;max-width:420px;background:#2b2b2b;padding:16px 16px 22px;border-radius:10px;box-shadow:0 10px 0 #555,0 14px 20px rgba(0,0,0,.4);position:relative}
-.tv video{display:block;width:100%;max-height:70vh;background:#000;border-radius:4px}
-.tv .ph{color:#ddd;text-align:center;padding:30px 10px;font:400 16px "Courier Prime",monospace}
-.tvcart{height:16px;margin:0 auto;max-width:460px;background:#6b6f74;border-radius:0 0 4px 4px}
+.confroom{text-align:center;margin:26px -6px 0;padding:22px 12px 26px;border-radius:6px;background:linear-gradient(#cfc8b8 0 62%,#8d8578 62% 100%);box-shadow:inset 0 0 0 6px #b5ad9c}
+.confroom .actd{color:#3a352d}
+#tvzone{position:relative;width:min(440px,100%);margin:6px auto 0}
+.tv{position:relative;background:linear-gradient(#3a3734,#242220);padding:16px 16px 26px;border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.crt{position:relative;aspect-ratio:4/3;background:#0d1a1f;border-radius:14px/20px;overflow:hidden;display:grid;place-items:center;box-shadow:inset 0 0 30px rgba(0,0,0,.9)}
+.crt .av{font:400 20px "Courier Prime",monospace;color:#4a6c8a;position:absolute;left:18px;top:14px}
+.crt.static{background:repeating-linear-gradient(0deg,#ccc 0 1px,#333 1px 3px);animation:stat .12s steps(2) infinite}
+@keyframes stat{50%{background-position:0 2px;filter:brightness(1.4)}}
+.crt video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.crt .ph{color:#ddd;padding:20px;font:400 15px "Courier Prime",monospace}
+.tvbrand{position:absolute;right:20px;bottom:6px;font:700 11px/1 Helvetica,Arial,sans-serif;letter-spacing:.2em;color:#8f8a82;text-transform:uppercase}
+.vcr{position:relative;height:30px;margin:4px 14px 0;background:linear-gradient(#2a2826,#191817);border-radius:3px;display:flex;align-items:center;gap:10px;padding:0 12px}
+.vcr .slot{flex:0 0 46%;height:8px;background:#050505;border-radius:2px;box-shadow:inset 0 1px 2px #000,0 1px 0 #444}
+.vcr .led{width:7px;height:7px;border-radius:50%;background:#3a1410}.vcr .led.on{background:#ff3b26;box-shadow:0 0 8px #ff3b26}
+.vcr .clock{margin-left:auto;font:400 13px "Courier Prime",monospace;color:#5fe07a;text-shadow:0 0 5px #3c8}
+.tvcart{position:relative;height:70px;margin:0 6px;border-top:10px solid #5d6166;background:linear-gradient(90deg,transparent 0 8px,#6b6f74 8px 18px,transparent 18px calc(100% - 18px),#6b6f74 calc(100% - 18px) calc(100% - 8px),transparent 0)}
+.tvcart::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:8px;background:#5d6166}
+.tvcart i{position:absolute;bottom:-8px;width:14px;height:14px;border-radius:50%;background:#222}.tvcart i:first-child{left:4px}.tvcart i:last-child{right:4px}
+.cass{display:block;margin:18px auto 0;background:none;border:0;cursor:pointer;color:#2b2622;font:400 17px "Permanent Marker",cursive;transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .3s .8s}
+.cass .vhs{animation:cbob 1.6s ease-in-out infinite}
+.cass .vhs{width:200px;margin:0 auto 4px}
+.cass:hover .vhs{filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+@keyframes cbob{50%{transform:translateY(-5px)}}
+.cass.in .vhs{animation:none}
+.cass.in{transform:translate(var(--dx),var(--dy)) scale(.32,.12);opacity:0}
+.cass.in span{opacity:0}
 @media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.recruit{grid-template-columns:minmax(0,1fr)}.recruit svg{max-width:150px;margin:0 auto}}
 @media(max-width:680px){header{grid-template-columns:minmax(0,1fr)}aside.side{grid-template-columns:1fr 1fr}.choices{grid-template-columns:minmax(0,1fr)}.stamp{top:120px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#snow{display:none}}
@@ -300,3 +322,26 @@ body.parkour .folder,body.parkour #forklift,body.parkour .memo,body.parkour .sti
 .scene.on .g-fence{animation:gfence var(--d,1.5s) ease-in both}
 .g-fence{filter:blur(7px)}
 @keyframes gfence{from{transform:translateX(0);opacity:.95}to{transform:translateX(-300px);opacity:.5}}
+/* fil rouge : cartons d'acte et cassette */
+.actcard{text-align:center;padding:18px 8px 4px}
+.actn{font:600 13px/1 "Work Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
+.actt{font:400 clamp(34px,6vw,54px)/1.05 "Permanent Marker",cursive;margin:0 0 14px;color:var(--ink)}
+.actcard.a3 .actt{color:var(--red)}
+.actd{max-width:520px;margin:0 auto 14px;color:var(--soft)}.actd.small{font-size:14px;margin-top:4px}
+.mlet{max-width:560px;margin:0 auto 16px;font:400 20px/1.4 "Permanent Marker",cursive;color:var(--blue);transform:rotate(-1deg)}
+.vhs{display:block;width:min(260px,70%);height:auto;margin:6px auto}
+.vhs .tp.on{animation:tpin .5s both;animation-delay:calc(var(--k)*.06s)}
+.vhs.pulse .tp.on:last-of-type{animation:tpnew 1s .2s both}
+@keyframes tpin{from{opacity:0;transform:translateY(-6px)}}
+@keyframes tpnew{0%{opacity:0;transform:translateY(-30px) rotate(-8deg)}60%{opacity:1;transform:translateY(3px)}100%{transform:none}}
+.tease{max-width:520px;margin:14px auto 6px;background:var(--note);padding:14px 18px;text-align:left;transform:rotate(.8deg);box-shadow:0 4px 10px rgba(0,0,0,.18);font-size:17px}
+.tease b{display:block;font:400 18px "Permanent Marker",cursive;margin-bottom:4px}
+.tapemini .vhs{width:76px;margin:0;display:inline-block;vertical-align:middle}
+.assemble{text-align:center;margin:18px 0 0}
+.vhs.join .tp{animation:tpjoin 1.6s both;animation-delay:calc(var(--k)*.12s)}
+@keyframes tpjoin{0%{transform:translate(calc((var(--k) - 2)*14px),-14px) rotate(calc((var(--k) - 2)*6deg));opacity:.4}100%{transform:none;opacity:1}}
+/* l'ambiance monte d'un acte à l'autre */
+body{transition:background-color 1.2s}
+body.act2{--cork:#a97a50}
+body.act3{--cork:#7d5636}
+body.act3::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.38));z-index:1}
