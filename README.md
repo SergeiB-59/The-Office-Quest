@@ -26,6 +26,7 @@ Aussi : une salle de pause pour rejouer chaque mini-jeu (dont Flonkerton et Pret
 - `css/style.css` : le style.
 - `js/questions.js` : les 72 questions.
 - `js/minijeux.js` : les 7 mini-jeux.
+- `js/generique.js` : les plans du générique (musique : `generique.mp3` à côté de la page, ou « Charger la musique du générique » dans le mode admin).
 - `js/app.js` : générique, menu, quiz, fin.
 - Mode admin : bouton « Admin » en bas à droite (pour l'animateur de la soirée).
 - `tools/build-pc.py` : assemble tout en un seul fichier HTML pour PC, vidéo comprise : `python3 tools/build-pc.py quiz.html michael-scott.mp4`.

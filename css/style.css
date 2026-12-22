@@ -259,3 +259,15 @@ body.parkour .folder,body.parkour #forklift,body.parkour .memo,body.parkour .sti
 .admrow button{border:2px solid var(--ink);background:#fff;color:var(--ink);padding:8px 10px;min-height:40px;font:600 14px "Work Sans",sans-serif}
 .admrow button:hover{background:var(--note)}
 .admans{background:#fff7d1;padding:8px 10px;margin:0 0 8px}
+
+/* générique : mouvements dans les plans */
+.scene.on .g-drive{animation:gdrive 2.6s linear forwards}
+@keyframes gdrive{from{transform:translateX(420px)}to{transform:translateX(-1500px)}}
+.scene.on .g-lane{animation:glane .5s linear infinite}
+@keyframes glane{to{transform:translateX(-220px)}}
+.g-sheets rect{opacity:0}
+.scene.on .g-sheets rect{animation:gsheet 1.8s ease-out infinite}
+@keyframes gsheet{0%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translate(-40px,260px) rotate(-6deg)}}
+.scene.on .g-blink{animation:blink .6s infinite steps(1)}
+.scene.on .g-ream{animation:gream .5s cubic-bezier(.5,0,.7,1.4) both}
+@keyframes gream{from{transform:translateY(-700px)}}

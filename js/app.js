@@ -59,23 +59,24 @@ $("regie").addEventListener("click",()=>$("vfile").click());
 $("vfile").addEventListener("change",async()=>{const f=$("vfile").files[0];if(!f)return;
  try{await idb("readwrite",st=>st.put(f,"video"));pop("Régie","Vidéo « "+f.name+" » chargée. Elle sera dévoilée à la fin du quiz.",4000)}catch(e){vblob=f;pop("Régie","Vidéo chargée pour cette session.",4000)}});
 let vblob=null;
+$("mfile").addEventListener("change",async()=>{const f=$("mfile").files[0];if(!f)return;mblob=f;
+ try{await idb("readwrite",st=>st.put(f,"music"));pop("Régie","Musique « "+f.name+" » chargée. Le générique se calera dessus.",4000)}catch(e){pop("Régie","Musique chargée pour cette session.",4000)}});
 
-/* le générique */
-const SC=[
-["Michael Scott",`<rect width="1600" height="900" fill="#9fb8cc"/><rect y="560" width="1600" height="340" fill="#6d7a52"/><path d="M0 560 Q400 470 800 540 T1600 520 V560H0Z" fill="#59683f"/><rect x="560" y="470" width="20" height="260" fill="#555"/><rect x="1020" y="470" width="20" height="260" fill="#555"/><rect x="460" y="260" width="680" height="260" rx="8" fill="#1f4f8a" stroke="#fff" stroke-width="10"/><text x="800" y="360" font-size="78" fill="#fff" text-anchor="middle" font-family="Work Sans" font-weight="800">Bienvenue à</text><text x="800" y="460" font-size="96" fill="#fff" text-anchor="middle" font-family="Work Sans" font-weight="800">Scranton</text>`],
-["Dwight Schrute",`<rect width="1600" height="900" fill="#d8d3c4"/><rect x="380" y="300" width="840" height="520" fill="#e9e7e1"/><rect x="380" y="300" width="840" height="60" fill="#c8c5bc"/><rect x="460" y="420" width="680" height="30" fill="#333"/><rect x="900" y="230" width="240" height="70" fill="#bfbcb3"/><rect x="980" y="250" width="80" height="20" fill="#3aa04a"/><g fill="#fff" stroke="#bbb" stroke-width="2"><rect x="520" y="440" width="560" height="200"/><rect x="540" y="470" width="560" height="200" transform="rotate(-4 800 560)"/></g><rect x="380" y="800" width="840" height="100" fill="#8a8780"/>`],
-["Jim Halpert",`<rect width="1600" height="900" fill="#8fa9c2"/><rect y="620" width="1600" height="280" fill="#7d7d74"/><rect x="250" y="250" width="1100" height="400" fill="#b9a88e"/><g fill="#5d6c78">${Array.from({length:12},(_,i)=>`<rect x="${300+(i%6)*170}" y="${300+Math.floor(i/6)*150}" width="120" height="90"/>`).join("")}</g><rect x="560" y="560" width="480" height="70" fill="#fff"/><text x="800" y="610" font-size="44" text-anchor="middle" font-family="Work Sans" font-weight="800" fill="#1f3b70">Dunder Mifflin</text>`],
-["Pam Beesly",`<rect width="1600" height="900" fill="#c6b9a0"/><rect y="560" width="1600" height="340" fill="#6b4f35"/><rect x="420" y="430" width="560" height="130" fill="#2b2b2b"/><rect x="440" y="450" width="520" height="90" fill="#d8b45a"/><text x="700" y="510" font-size="42" text-anchor="middle" font-family="Work Sans" font-weight="800" fill="#2b2b2b">Michael Scott</text><rect x="1080" y="330" width="170" height="230" rx="12" fill="#fafafa"/><path d="M1250 380 q70 0 70 60 t-70 60" fill="none" stroke="#eee" stroke-width="22"/><text x="1165" y="420" font-size="30" text-anchor="middle" font-family="Courier Prime" font-weight="700">WORLD'S</text><text x="1165" y="460" font-size="30" text-anchor="middle" font-family="Courier Prime" font-weight="700">BEST</text><text x="1165" y="500" font-size="30" text-anchor="middle" font-family="Courier Prime" font-weight="700">BOSS</text>`],
-["Andy Bernard",`<rect width="1600" height="900" fill="#8f938d"/><rect y="760" width="1600" height="140" fill="#b9b4a8"/>${[200,700,1200].map(x=>`<rect x="${x}" y="150" width="22" height="610" fill="#2a5ea8"/><rect x="${x+380}" y="150" width="22" height="610" fill="#2a5ea8"/><rect x="${x}" y="430" width="402" height="26" fill="#e2652a"/><rect x="${x}" y="730" width="402" height="26" fill="#e2652a"/>${[0,1,2].map(k=>`<rect x="${x+40+k*115}" y="330" width="100" height="100" fill="${["#2b4c9b","#c0262d","#2f6b3a"][k]}"/><rect x="${x+40+k*115}" y="360" width="100" height="36" fill="#fff"/><rect x="${x+40+k*115}" y="630" width="100" height="100" fill="${["#b8860b","#7a3f8f","#d0602a"][k]}"/><rect x="${x+40+k*115}" y="660" width="100" height="36" fill="#fff"/>`).join("")}`).join("")}`],
-["Kevin, Oscar et Angela",`<rect width="1600" height="900" fill="#e9e4d6"/><circle cx="800" cy="430" r="300" fill="#fff" stroke="#333" stroke-width="22"/>${Array.from({length:12},(_,i)=>`<rect x="795" y="150" width="10" height="40" fill="#333" transform="rotate(${i*30} 800 430)"/>`).join("")}<rect x="792" y="250" width="16" height="190" fill="#222" transform="rotate(-30 800 430)"/><rect x="794" y="200" width="12" height="240" fill="#222" transform="rotate(95 800 430)"/><circle cx="800" cy="430" r="16" fill="#c0262d"/>`],
-["",`<rect width="1600" height="900" fill="#0b0b0b"/><text x="800" y="470" font-size="170" text-anchor="middle" font-family="Courier Prime" font-weight="700" fill="#f3f0e6">The Office</text><text x="800" y="580" font-size="48" text-anchor="middle" font-family="Permanent Marker" fill="#e23b3b">Le grand quiz de Noël</text>`]
-];
-$("cam").innerHTML=SC.map(([,svg],k)=>`<div class="scene" data-k="${k}"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${svg}</svg></div>`).join("");
-let introT=null;
+/* le générique (plans dans js/generique.js) */
+const SC=GENERIQUE;
+$("cam").innerHTML=SC.map(([,,svg],k)=>`<div class="scene" data-k="${k}"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${svg}</svg></div>`).join("");
+let introT=null,mblob=null,murl=null;
+const getMusic=()=>idb("readonly",st=>st.get("music")).catch(()=>null);
 const endIntro=()=>{clearTimeout(introT);$("intro").classList.add("gone");$("skip").hidden=true;const m=$("music");if(!m.paused){let v=m.volume;const f=setInterval(()=>{v-=.1;if(v<=0){m.pause();clearInterval(f)}else m.volume=v},120)}};
-const runIntro=()=>{$("intro").classList.add("run");const m=$("music");m.src=MUSIC_FILE;m.volume=1;m.play().catch(()=>{});
- let k=0;const step=()=>{document.querySelectorAll(".scene").forEach(e=>e.classList.toggle("on",+e.dataset.k===k));const c=$("cap");c.classList.remove("on");c.textContent=SC[k][0];if(SC[k][0])setTimeout(()=>c.classList.add("on"),300);
-  k++;introT=setTimeout(k<SC.length?step:endIntro,k<SC.length?2300:3400)};step()};
+/* la musique : generique.mp3 à côté de la page, sinon celle chargée dans le mode admin */
+const musicReady=()=>new Promise(async res=>{const m=$("music");let done=false;const ok=()=>{if(!done){done=true;res(isFinite(m.duration)?m.duration:0)}};
+ const tryBlob=async()=>{const b=mblob||await getMusic();if(b){if(murl)URL.revokeObjectURL(murl);murl=URL.createObjectURL(b);m.onerror=()=>{done=true;res(0)};m.src=murl}else{done=true;res(0)}};
+ m.onloadedmetadata=ok;m.onerror=tryBlob;m.src=MUSIC_FILE;setTimeout(()=>{if(!done){done=true;res(0)}},2500)});
+const runIntro=async()=>{$("startintro").disabled=true;const m=$("music");const dur=await musicReady();$("startintro").disabled=false;
+ $("intro").classList.add("run");m.volume=1;m.currentTime=0;if(dur)m.play().catch(()=>{});
+ const base=SC.reduce((a,x)=>a+x[1],0),f=dur?dur/base:1;
+ let k=0;const step=()=>{document.querySelectorAll(".scene").forEach(e=>e.classList.toggle("on",+e.dataset.k===k));const c=$("cap");c.classList.remove("on");c.textContent=SC[k][0];if(SC[k][0])setTimeout(()=>c.classList.add("on"),250);
+  const d=SC[k][1]*f*1000;k++;introT=setTimeout(k<SC.length?step:endIntro,d)};step()};
 $("startintro").addEventListener("click",runIntro);$("skip").addEventListener("click",endIntro);
 
 /* bon de commande */
@@ -226,7 +227,7 @@ const admDraw=()=>{const run=g&&g.kind==="run",it=g&&g.items[g.i],q=it&&!it.mg&&
  ${g&&g.i<g.items.length?`<p class="admsec">Partie en cours · étape ${g.i+1} sur ${g.items.length}${run?` · ${total()} / ${g.goal} Schrute Bucks`:""}</p>
  ${q?`<p class="admans">Réponse : <b>${q[2]}</b></p>`:""}
  <div class="admrow"><button data-a="skip">Passer l'étape</button>${q?`<button data-a="good">Compter juste (+3)</button>`:""}<button data-a="p1">+1 Schrute Buck</button><button data-a="p5">+5</button><button data-a="m1">−1</button><button data-a="m5">−5</button></div>`:""}
- <p class="admsec">Soirée</p><div class="admrow"><button data-a="regie">Charger la vidéo</button><button data-a="reset">Remettre le solde à zéro</button><button data-a="logout">Quitter le mode admin</button></div>`;
+ <p class="admsec">Soirée</p><div class="admrow"><button data-a="regie">Charger la vidéo</button><button data-a="music">Charger la musique du générique</button><button data-a="reset">Remettre le solde à zéro</button><button data-a="logout">Quitter le mode admin</button></div>`;
  $("admlogin")?.addEventListener("submit",e=>{e.preventDefault();if(hash(norm($("admpw").value).replace(/ /g,""))===ADMIN_HASH){isAdmin=true;try{sessionStorage.setItem("office-admin","1")}catch(x){}admDraw();pop("Michael Scott","Bienvenue dans le bureau du directeur régional.",2600)}else{$("admerr").textContent="Ce n'est pas le bon mot de passe. Dwight a été prévenu.";$("admpw").select()}});
  setTimeout(()=>$("admpw")?.focus(),30)};
 const adjust=d=>{if(!g)return;g.bonus=(g.bonus||0)+d;store.bucks=Math.max(0,store.bucks+d);save();bucks();
@@ -244,6 +245,7 @@ adm.addEventListener("click",e=>{if(e.target===adm){adm.hidden=true;return}const
  if(a==="good"&&g){adm.hidden=true;if(g.phase==="done")return;finish(3)}
  if(a==="p1")adjust(1);if(a==="p5")adjust(5);if(a==="m1")adjust(-1);if(a==="m5")adjust(-5);
  if(a==="regie"){adm.hidden=true;$("vfile").click()}
+ if(a==="music"){adm.hidden=true;$("mfile").click()}
  if(a==="reset"){store.bucks=0;save();bucks();pop("Régie","Solde remis à zéro.",2000)}
  if(a==="logout"){isAdmin=false;try{sessionStorage.removeItem("office-admin")}catch(x){}adm.hidden=true}
  if(!adm.hidden)admDraw()});
