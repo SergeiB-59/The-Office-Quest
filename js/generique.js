@@ -32,30 +32,32 @@ const credit=(n,first)=>`${first?`<small>starring</small>`:""}${n}`;
 let uid=0;
 const SK={hi:"#f6d6ba",mid:"#e2b08e",lo:"#bf8665",line:"#a46e50"};
 /* un œil en amande : iris, pupille, reflet, paupière supérieure, pli, cils du bas */
-const eye=(x,flip,o,id)=>{const lx=Math.max(-11,Math.min(11,(o.lx||0)*.55))*(flip?-1:1),ly=Math.max(-4,Math.min(4,(o.ly||0)*.3)),sq=o.squint||0,sh=`M-25 2 Q-8 ${-19+sq} 25 -2 Q8 ${15-sq*.6} -25 2Z`;
- return `<g transform="translate(${x} -6) scale(${flip?-1:1} 1)"><clipPath id="ec${id}${flip?"l":"r"}"><path d="${sh}"/></clipPath>
+const eye=(x,flip,o,id,es=1)=>{const lx=Math.max(-11,Math.min(11,(o.lx||0)*.55))*(flip?-1:1),ly=Math.max(-4,Math.min(4,(o.ly||0)*.3)),sq=o.squint||0,sh=`M-25 2 Q-8 ${-19+sq} 25 -2 Q8 ${15-sq*.6} -25 2Z`;
+ return `<g transform="translate(${x} -6) scale(${flip?-es:es} ${es})"><clipPath id="ec${id}${flip?"l":"r"}"><path d="${sh}"/></clipPath>
  <path d="${sh}" fill="#f7f0ea"/><g clip-path="url(#ec${id}${flip?"l":"r"})"><circle cx="${lx}" cy="${ly}" r="12.5" fill="${o.eye||"#5b3f2b"}"/><circle cx="${lx}" cy="${ly}" r="12.5" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/><circle cx="${lx}" cy="${ly}" r="6" fill="#120c08"/><circle cx="${lx+(flip?-3:3)}" cy="${ly-4}" r="2.6" fill="#fff"/><path d="M-24 1 Q-8 ${-15+sq} 24 -2" stroke="rgba(60,30,20,.28)" stroke-width="9" fill="none"/></g>
  <path d="M-27 3 Q-8 ${-21+sq} 26 -3" fill="none" stroke="#24160e" stroke-width="4" stroke-linecap="round"/><path d="M-20 ${-13+sq*.5} Q-4 ${-25+sq} 21 -12" fill="none" stroke="${SK.line}" stroke-width="2.2" opacity=".75"/>
- <path d="M-19 6 Q2 ${14-sq*.6} 21 3" fill="none" stroke="${SK.line}" stroke-width="1.8" opacity=".7"/>${sq?`<path d="M-16 14 Q2 20 18 12" stroke="${SK.line}" stroke-width="1.6" fill="none" opacity=".6"/>`:""}</g>`};
-const face=o=>{const id=++uid,dk=o.hairDk||"rgba(0,0,0,.45)";return `<g transform="translate(${o.x} ${o.y}) rotate(${o.r||0}) scale(${o.s||1})">
+ <path d="M-19 6 Q2 ${14-sq*.6} 21 3" fill="none" stroke="${SK.line}" stroke-width="1.8" opacity=".7"/>${o.lashes?`<path d="M16 -9 l6 -5 M21 -5 l6 -4" stroke="#24160e" stroke-width="1.8" stroke-linecap="round"/>`:""}${sq?`<path d="M-16 14 Q2 20 18 12" stroke="${SK.line}" stroke-width="1.6" fill="none" opacity=".6"/>`:""}</g>`};
+const face=o=>{const id=++uid,dk=o.hairDk||"rgba(0,0,0,.45)",m=Object.assign({wx:1,hy:1,jw:92,chw:58,cy:144,es:1,ex:46,nl:1,nw:1,mw:1,mh:1,skin:[SK.hi,SK.mid,"#c48b69"],extra:""},o.m||{}),k=m.skin,s=o.s||1;
+ const head=`M-108 -50 Q-114 40 ${-m.jw} 84 Q${-m.chw} ${m.cy-8} 0 ${m.cy} Q${m.chw} ${m.cy-8} ${m.jw} 84 Q114 40 108 -50 Q102 -152 0 -156 Q-102 -152 -108 -50Z`;
+ return `<g transform="translate(${o.x} ${o.y}) rotate(${o.r||0}) scale(${s*m.wx} ${s*m.hy})"><radialGradient id="gf${id}" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="${k[0]}"/><stop offset=".6" stop-color="${k[1]}"/><stop offset="1" stop-color="${k[2]}"/></radialGradient>
  <path d="M-50 60 L50 60 L58 162 Q0 184 -58 162Z" fill="url(#gskin)"/><path d="M-52 84 Q0 150 52 84 L54 124 Q0 166 -54 124Z" fill="rgba(110,55,30,.32)"/>
  ${o.back||""}
- <path d="M-100 -30 Q-136 -44 -132 4 Q-128 46 -96 44Z" fill="${SK.mid}"/><path d="M-106 -16 Q-124 -16 -120 10 Q-116 28 -102 28" stroke="${SK.line}" stroke-width="3.5" fill="none"/>
- <path d="M100 -30 Q136 -44 132 4 Q128 46 96 44Z" fill="${SK.lo}"/><path d="M106 -16 Q124 -16 120 10 Q116 28 102 28" stroke="#8e5a3e" stroke-width="3.5" fill="none"/>
- <path d="M-108 -50 Q-114 40 -92 84 Q-58 136 0 144 Q58 136 92 84 Q114 40 108 -50 Q102 -152 0 -156 Q-102 -152 -108 -50Z" fill="url(#gface)"/>
- <path d="M64 -140 Q110 -100 108 -50 Q114 40 92 84 Q58 136 0 144 Q66 106 82 30 Q92 -60 64 -140Z" fill="rgba(120,60,30,.16)"/>
- <path d="M-70 110 Q0 160 70 110 Q40 138 0 144 Q-40 138 -70 110Z" fill="rgba(120,60,30,.14)"/>
- ${o.stubble?`<path d="M-92 60 Q-80 120 0 142 Q80 120 92 60 Q70 100 40 96 Q0 88 -40 96 Q-70 100 -92 60Z" fill="#4a3a30" opacity=".13"/>`:""}
- <ellipse cx="-58" cy="44" rx="26" ry="16" fill="#e07a68" opacity=".16"/><ellipse cx="58" cy="44" rx="26" ry="16" fill="#e07a68" opacity=".14"/>
+ <path d="M-100 -30 Q-136 -44 -132 4 Q-128 46 -96 44Z" fill="${k[1]}"/><path d="M-106 -16 Q-124 -16 -120 10 Q-116 28 -102 28" stroke="${SK.line}" stroke-width="3.5" fill="none"/>
+ <path d="M100 -30 Q136 -44 132 4 Q128 46 96 44Z" fill="${k[2]}"/><path d="M106 -16 Q124 -16 120 10 Q116 28 102 28" stroke="#8e5a3e" stroke-width="3.5" fill="none"/>
+ <path d="${head}" fill="url(#gf${id})"/><clipPath id="fc${id}"><path d="${head}"/></clipPath><g clip-path="url(#fc${id})">
+ <path d="M64 -140 Q110 -100 108 -50 Q114 40 110 100 Q60 170 0 170 Q66 106 82 30 Q92 -60 64 -140Z" fill="rgba(120,60,30,.16)"/>
+ <path d="M-70 ${m.cy-34} Q0 ${m.cy+16} 70 ${m.cy-34} L80 200 L-80 200Z" fill="rgba(120,60,30,.14)"/>
+ ${o.stubble?`<path d="M-100 40 Q-90 130 0 160 Q90 130 100 40 Q74 70 40 96 Q14 74 0 76 Q-14 74 -40 96 Q-74 70 -100 40Z" fill="#3e3028" opacity="${o.stubble===true?.14:o.stubble}"/>`:""}
+ <ellipse cx="-58" cy="44" rx="26" ry="16" fill="#e07a68" opacity="${m.blush||.16}"/><ellipse cx="58" cy="44" rx="26" ry="16" fill="#e07a68" opacity="${m.blush||.14}"/>${m.extra}</g>
  <path d="M-74 -16 Q-48 -30 -20 -18 M20 -18 Q48 -30 74 -16" stroke="${SK.lo}" stroke-width="6" fill="none" opacity=".35"/>
- ${eye(-46,true,o,id)}${eye(46,false,o,id)}
+ ${eye(-m.ex,true,o,id,m.es)}${eye(m.ex,false,o,id,m.es)}
  <g fill="none" stroke-linecap="round"><path d="${o.brows||"M-80 -36 Q-52 -52 -18 -42 M18 -42 Q52 -52 80 -36"}" stroke="${o.hair}" stroke-width="10"/><path d="${o.brows||"M-80 -36 Q-52 -52 -18 -42 M18 -42 Q52 -52 80 -36"}" stroke="${dk}" stroke-width="2" stroke-dasharray="2 5" opacity=".6"/></g>
- <path d="M-8 -14 Q-12 20 -22 42 Q-10 56 0 54 Q10 56 22 42 Q12 30 10 -2" fill="rgba(150,85,55,.22)"/><path d="M10 -10 Q14 24 22 40" stroke="${SK.lo}" stroke-width="4" fill="none" opacity=".6"/>
- <ellipse cx="-2" cy="40" rx="7" ry="10" fill="#fff" opacity=".22"/><path d="M-18 50 q6 -6 12 -1 M6 49 q6 -5 12 1" stroke="#6e3e2c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ <g transform="translate(0 -14) scale(${m.nw} ${m.nl}) translate(0 14)"><path d="M-8 -14 Q-12 20 -22 42 Q-10 56 0 54 Q10 56 22 42 Q12 30 10 -2" fill="rgba(150,85,55,.22)"/><path d="M10 -10 Q14 24 22 40" stroke="${SK.lo}" stroke-width="4" fill="none" opacity=".6"/>
+ <ellipse cx="-2" cy="40" rx="7" ry="10" fill="#fff" opacity=".22"/><path d="M-18 50 q6 -6 12 -1 M6 49 q6 -5 12 1" stroke="#6e3e2c" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
  <path d="M-32 48 Q-46 72 -40 94 M32 48 Q46 72 40 94" stroke="${SK.line}" stroke-width="2.2" fill="none" opacity=".2"/>
- ${o.mouth||`<path d="M-34 84 Q-14 75 0 79 Q14 75 34 84 Q0 89 -34 84Z" fill="#b2655a"/><path d="M-30 86 Q0 104 30 86 Q0 92 -30 86Z" fill="#c97d6d"/><path d="M-36 84 Q0 92 36 84" stroke="#6a3026" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="96" rx="12" ry="3" fill="#fff" opacity=".2"/>`}
+ <g transform="translate(0 ${(m.nl-1)*60+84}) scale(${m.mw} ${m.mh}) translate(0 -84)">${o.mouth||`<path d="M-34 84 Q-14 75 0 79 Q14 75 34 84 Q0 89 -34 84Z" fill="#b2655a"/><path d="M-30 86 Q0 104 30 86 Q0 92 -30 86Z" fill="#c97d6d"/><path d="M-36 84 Q0 92 36 84" stroke="#6a3026" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="96" rx="12" ry="3" fill="#fff" opacity=".2"/>`}</g>
  
- ${o.glasses?`<g fill="rgba(225,238,245,.18)" stroke="#2e2822" stroke-width="5"><rect x="-90" y="-30" width="78" height="50" rx="12"/><rect x="12" y="-30" width="78" height="50" rx="12"/><path d="M-12 -12 Q0 -20 12 -12 M-90 -16 L-112 -10 M90 -16 L112 -10" fill="none"/></g><path d="M-82 -24 L-60 -24 M20 -24 L42 -24" stroke="#fff" stroke-width="3" opacity=".5"/>`:""}
+ ${o.glasses==="wire"?`<g fill="rgba(225,238,245,.14)" stroke="#bba77c" stroke-width="3.5" stroke-linejoin="round"><path d="M-96 -30 H-14 Q-10 -4 -22 14 Q-40 26 -70 24 Q-94 20 -96 -6Z"/><path d="M96 -30 H14 Q10 -4 22 14 Q40 26 70 24 Q94 20 96 -6Z"/><path d="M-14 -26 Q0 -32 14 -26 M-13 -12 Q0 -18 13 -12 M-96 -24 L-116 -18 M96 -24 L116 -18" fill="none"/></g><path d="M-86 -24 L-60 -24 M24 -24 L50 -24" stroke="#fff" stroke-width="2.5" opacity=".45"/>`:o.glasses?`<g fill="rgba(225,238,245,.18)" stroke="#2e2822" stroke-width="5"><rect x="-90" y="-30" width="78" height="50" rx="12"/><rect x="12" y="-30" width="78" height="50" rx="12"/><path d="M-12 -12 Q0 -20 12 -12 M-90 -16 L-112 -10 M90 -16 L112 -10" fill="none"/></g><path d="M-82 -24 L-60 -24 M20 -24 L42 -24" stroke="#fff" stroke-width="3" opacity=".5"/>`:""}
  <clipPath id="hc${id}"><path d="${o.hairPath}"/></clipPath>
  <path d="${o.hairPath}" fill="${o.hair}"/>
  <g clip-path="url(#hc${id})" fill="none" stroke-linecap="round">${R(26,i=>{const x=-130+i*10.5,b=(rnd(i,9)-.5)*50;return `<path d="M${x} -200 Q${x+b} -120 ${x+b*1.6} -20" stroke="${i%3?dk:"rgba(255,240,220,.12)"}" stroke-width="${i%3?1.6:3}" opacity="${i%3?.55:1}"/>`})}<ellipse cx="-30" cy="-150" rx="70" ry="22" fill="#fff" opacity=".07"/></g>
@@ -87,12 +89,12 @@ const handAt=(x,y,r=0,s=1,k)=>{const f=(i,len,cy)=>`<rect x="18" y="${cy}" width
 const handset=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-20 -110 Q-40 -110 -40 -80 L-40 80 Q-40 110 -20 110 L10 110 Q24 110 24 92 L24 70 L0 60 L0 -60 L24 -70 L24 -92 Q24 -110 10 -110Z" fill="#141416"/></g>`;
 const cord=d=>`<path d="${d}" fill="none" stroke="#141416" stroke-width="5" stroke-dasharray="7 4"/>`;
 
-const H_MICHAEL="M-118 -20 Q-128 -150 -40 -178 Q40 -196 104 -160 Q128 -120 118 -20 L108 -30 Q106 -80 96 -96 Q40 -112 -20 -104 Q-60 -112 -84 -96 Q-100 -80 -104 -30Z";
-const H_DWIGHT="M-120 -10 Q-130 -170 0 -180 Q130 -170 120 -10 L108 -18 Q104 -64 92 -80 Q60 -76 30 -86 Q14 -92 0 -112 Q-14 -92 -30 -86 Q-60 -76 -92 -80 Q-104 -64 -108 -18Z";
-const H_JIM="M-122 -16 Q-146 -190 10 -200 Q160 -190 124 -30 L110 -36 Q108 -90 80 -104 Q30 -120 -20 -96 Q-60 -70 -90 -64 Q-104 -50 -108 -24Z";
+const H_MICHAEL="M-114 -40 Q-124 -136 -84 -176 Q-20 -206 54 -196 Q116 -182 122 -120 Q124 -80 114 -40 L104 -50 Q100 -110 88 -138 Q60 -120 20 -124 Q-30 -128 -60 -124 Q-84 -138 -92 -140 Q-102 -110 -104 -50Z";
+const H_DWIGHT="M-124 -10 Q-132 -172 0 -184 Q132 -172 124 -10 L110 -14 Q106 -70 92 -98 Q62 -118 30 -124 Q12 -136 0 -150 Q-12 -136 -30 -124 Q-62 -118 -92 -98 Q-106 -70 -110 -14Z";
+const H_JIM="M-132 14 Q-152 -100 -110 -162 Q-40 -216 40 -208 Q132 -198 142 -110 Q152 -40 134 22 Q124 4 116 -8 Q110 -70 94 -98 Q58 -120 18 -104 Q-22 -112 -52 -90 Q-82 -84 -100 -66 Q-110 -30 -112 -2 Q-124 -6 -132 14Z";
 const H_PAM="M-124 10 Q-150 -186 0 -186 Q150 -186 124 10 L108 -10 Q104 -80 70 -104 Q20 -120 -40 -92 Q-76 -76 -96 -60 Q-106 -40 -108 -10Z";
 const PAM_BACK=`<path d="M-140 -60 Q-180 120 -150 230 Q-110 262 -80 222 L-90 60Z M140 -60 Q190 120 170 250 Q130 280 100 230 L90 60Z" fill="#8c4f2a"/>${R(14,i=>{const x=i<7?-160+i*11:96+(i-7)*11;return `<path d="M${x} -20 q${i%2?14:-14} 40 0 80 q${i%2?-14:14} 40 0 80 q${i%2?12:-12} 30 0 60" stroke="${i%3?"#6e3c1e":"#b0703e"}" stroke-width="${i%3?4:3}" fill="none"/>`})}`;
-const H_RYAN="M-118 -30 Q-136 -180 0 -186 Q140 -182 120 -36 L108 -40 Q104 -96 70 -108 Q0 -100 -60 -110 Q-100 -96 -106 -40Z";
+const H_RYAN="M-120 -20 Q-134 -150 -60 -188 Q20 -212 92 -182 Q132 -150 122 -20 L108 -30 Q104 -92 86 -112 Q50 -106 10 -120 Q-40 -110 -80 -114 Q-100 -92 -106 -30Z";
 const RYAN_CURLS=R(16,i=>`<circle cx="${-112+i*15}" cy="${-150-Math.sin(i/15*Math.PI)*34+rnd(i,4)*12}" r="${15+rnd(i,6)*8}" fill="${i%4?"#1d1612":"#2e241d"}"/>`)+R(5,i=>`<path d="M${-90+i*40} -118 q10 14 0 26" stroke="#1d1612" stroke-width="7" fill="none" stroke-linecap="round"/>`);
 const H_ANDY="M-114 -30 Q-122 -170 0 -174 Q122 -170 114 -30 L104 -36 Q102 -90 80 -106 Q20 -100 -30 -112 Q-80 -106 -96 -92 Q-104 -70 -106 -36Z";
 
@@ -142,9 +144,9 @@ const SC=[
  <rect x="0" y="0" width="140" height="900" fill="#c9c0a6"/><rect x="40" y="0" width="12" height="900" fill="#8a8f94"/>${R(5,i=>`<rect x="70" y="${80+i*150}" width="60" height="80" fill="#e8e2d0"/>`)}
  <rect x="160" y="360" width="320" height="200" fill="#e9e6de"/><rect x="190" y="380" width="200" height="120" fill="#fff"/><path d="M210 420 q40 -30 80 0 t80 0" stroke="#2b4c9b" stroke-width="5" fill="none"/><rect x="160" y="560" width="320" height="200" fill="#d6dfd0"/>
  <rect x="1200" y="540" width="400" height="360" fill="#7d8a99"/>${binders(1230,380,8,160)}
- ${torso({x:900,y:420,jacket:"#1f2733",shirt:"#cdd9ea",tie:"#3d3a3d",tiePat:"#9a9aa2"})}
- ${arm("M760 520 Q560 520 470 470","#1f2733",96)}${handAt(440,470,180,1.25,"point")}
- ${face({x:900,y:250,r:-6,hair:"#2a211c",hairPath:H_MICHAEL,squint:5,eye:"#4a3a2a",lx:-10,ly:-4,mouth:`<path d="M-56 70 Q0 140 56 70 Q0 92 -56 70Z" fill="#6b2a22"/><path d="M-46 74 Q0 88 46 74 L42 84 Q0 96 -42 84Z" fill="#fff"/>`})}
+ ${torso({x:900,y:420,jacket:"#33363b",shirt:"#bcd0ee",tie:"#2a2f4a",tiePat:"#c9b27a"})}
+ ${arm("M760 520 Q560 520 470 470","#33363b",96)}${handAt(440,470,180,1.25,"point")}
+ ${face({x:900,y:250,r:-6,hair:"#241b16",hairPath:H_MICHAEL,m:{wx:.92,hy:1.13,jw:94,chw:62,cy:154,es:.86,ex:44,nl:1.16,nw:1,mw:1.15,skin:["#eec8a4","#d6a07a","#ad7654"],extra:`<path d="M-76 -28 Q-46 -40 -18 -28 Q-46 -14 -76 -28Z M76 -28 Q46 -40 18 -28 Q46 -14 76 -28Z" fill="#6e3e2a" opacity=".28"/><path d="M-70 14 Q-46 26 -22 16 M70 14 Q46 26 22 16" stroke="#a46e50" stroke-width="3" fill="none" opacity=".5"/><path d="M-64 58 Q-76 92 -54 120 M64 58 Q76 92 54 120" stroke="#a46e50" stroke-width="3.5" fill="none" opacity=".6"/><path d="M-26 146 Q0 156 26 146" stroke="#a46e50" stroke-width="2.5" fill="none" opacity=".45"/>`},squint:4,eye:"#5a4a38",front:`<path d="M-80 -150 Q-20 -186 60 -176 M-60 -132 Q0 -160 80 -150" stroke="#3e3028" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>`,lx:-10,ly:-4,brows:"M-86 -30 Q-56 -46 -20 -38 M20 -38 Q56 -46 86 -30",mouth:`<path d="M-56 70 Q0 140 56 70 Q0 92 -56 70Z" fill="#6b2a22"/><path d="M-46 74 Q0 88 46 74 L42 84 Q0 96 -42 84Z" fill="#fff"/>`})}
  <ellipse cx="420" cy="900" rx="220" ry="160" fill="#5a3e2c"/><path d="M220 900 Q240 760 420 740 Q600 760 620 900Z" fill="#6b4a33"/><rect x="0" y="780" width="420" height="120" fill="#24406e"/><rect x="20" y="796" width="380" height="104" fill="#3f78c8"/>`],
 [credit("RAINN WILSON"),1.83,"still",`${defs}<rect width="1600" height="900" fill="#d9d4c4"/>
  <rect x="200" y="0" width="200" height="420" fill="#e9e6de"/><rect x="230" y="20" width="140" height="180" fill="#f4f3ee" stroke="#ccc"/><rect x="280" y="40" width="40" height="120" rx="14" fill="#c4161c"/><rect x="290" y="20" width="20" height="30" fill="#222"/>
@@ -154,7 +156,9 @@ const SC=[
  <g transform="translate(1340 300)"><path d="M-120 0 Q-120 -100 0 -110 Q120 -100 130 0 L160 220 L-140 220Z" fill="#7a2230"/><circle cx="0" cy="-160" r="70" fill="#5a3e2c"/></g>
  <g transform="translate(1440 470)">${deskPhone(0,0,.8)}</g>
  ${torso({x:820,y:470,shirt:"#cbb37a",tie:"#5c4420",tiePat:"#7a5c30",pocket:true})}
- ${face({x:820,y:300,r:4,hair:"#5c3e25",hairPath:H_DWIGHT,eye:"#5a4a2a",glasses:true,lx:8,ly:12,brows:"M-80 -44 L-22 -38 M22 -38 L80 -44",mouth:`<path d="M-30 90 L30 90" stroke="#8a4a3a" stroke-width="8" stroke-linecap="round"/>`})}
+ ${face({x:820,y:300,r:4,hair:"#5a3f26",hairPath:H_DWIGHT,m:{wx:1,hy:1.12,jw:100,chw:62,cy:150,es:.86,ex:44,nl:1.05,nw:.9,mw:.72,mh:1.3,blush:.2,skin:["#f8dcc6","#ebbaa0","#cc9478"],extra:`<path d="M-100 64 Q-72 124 -30 134 M100 64 Q72 124 30 134" stroke="#b97a5c" stroke-width="3" fill="none" opacity=".3"/><path d="M-60 -110 Q0 -96 60 -110" stroke="#cc9478" stroke-width="3" fill="none" opacity=".3"/>`},eye:"#5f7a86",glasses:"wire",lx:8,ly:8,brows:"M-80 -40 Q-50 -46 -22 -38 M22 -38 Q50 -46 80 -40",
+ front:`<path d="M-112 -30 L-100 -30 L-98 44 Q-106 50 -110 40Z M112 -30 L100 -30 L98 44 Q106 50 110 40Z" fill="#5a3f26"/><path d="M-6 -150 Q-40 -120 -70 -96 M6 -150 Q40 -120 74 -94" stroke="#4a321e" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/>`,
+ mouth:`<path d="M-28 84 Q-12 78 0 81 Q12 78 28 84 Q0 86 -28 84Z" fill="#b0675c"/><path d="M-26 85 Q0 104 26 85 Q0 90 -26 85Z" fill="#cf8a7a"/><path d="M-30 84 Q0 88 30 84" stroke="#6a3026" stroke-width="3" fill="none" stroke-linecap="round"/>`})}
  <g transform="translate(1030 640)"><path d="M-170 -150 L170 -150 L190 260 L-190 260Z" fill="url(#gmetal)"/><rect x="-190" y="-190" width="380" height="60" rx="10" fill="#b9bfc4"/><rect x="-120" y="-176" width="240" height="12" fill="#222"/><rect x="-150" y="-100" width="300" height="340" fill="url(#pshred)" opacity=".95"/><rect x="-150" y="-100" width="300" height="340" fill="rgba(200,210,220,.25)"/>
   <g class="g-shred"><rect x="-60" y="-330" width="120" height="160" fill="#fbfbf8" stroke="#ccc" stroke-width="2"/>${R(5,i=>`<rect x="-44" y="${-310+i*22}" width="${70+rnd(i)*20}" height="6" fill="#aaa"/>`)}</g></g>
  ${arm("M700 600 Q800 740 900 720","#cbb37a",90)}${handAt(910,700,-20,1.3)}${arm("M960 560 Q1080 520 1060 450","#cbb37a",86)}${handAt(1040,450,-70,1.2)}`],
@@ -163,7 +167,9 @@ const SC=[
  <rect x="1180" y="0" width="12" height="900" fill="#7a7a74"/><rect x="0" y="630" width="1600" height="270" fill="#6b5138"/><rect x="0" y="630" width="1600" height="12" fill="#8a6a48"/>
  <rect x="380" y="540" width="240" height="100" fill="#e9dc9a"/><rect x="390" y="530" width="220" height="16" fill="#d8c87a"/>
  ${torso({x:960,y:470,shirt:"#f4f2ec",tie:"#3b2a26"})}
- ${face({x:960,y:300,r:8,hair:"#5a4030",hairPath:H_JIM,stubble:true,eye:"#4a5a3a",lx:-4,ly:14,brows:"M-80 -40 Q-50 -48 -20 -38 M20 -38 Q50 -48 80 -40"})}
+ ${face({x:960,y:300,r:8,hair:"#6a4a30",hairPath:H_JIM,m:{wx:.9,hy:1.14,jw:86,chw:54,cy:152,es:.92,ex:46,nl:1.16,nw:.95,mw:1.05,skin:["#f2cdb0","#dfab88","#bd8462"],extra:`<path d="M-96 10 Q-84 50 -70 70 M96 10 Q84 50 70 70" stroke="#a46e50" stroke-width="5" fill="none" opacity=".3"/><path d="M40 66 Q58 74 60 92" stroke="#a46e50" stroke-width="3" fill="none" opacity=".5"/>`},stubble:.2,eye:"#5a5a3a",lx:-4,ly:8,brows:"M-84 -36 Q-52 -50 -20 -40 M20 -42 Q52 -54 84 -42",
+ front:`<path d="M-134 10 q-16 10 -12 26 q6 -12 18 -14Z M136 18 q16 10 12 26 q-6 -12 -18 -14Z M-70 -86 Q-40 -110 -10 -102 Q-50 -100 -78 -70Z" fill="#6a4a30"/><path d="M-20 -200 Q-60 -150 -96 -100 M30 -200 Q10 -150 -20 -110 M80 -190 Q90 -150 100 -110" stroke="#4e3420" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>`,
+ mouth:`<path d="M-34 88 Q0 94 40 76 Q8 92 -34 88Z" fill="#b5695c"/><path d="M-32 89 Q4 104 38 80 Q6 96 -32 89Z" fill="#c98070"/><path d="M-36 88 Q4 94 42 75" stroke="#6a3026" stroke-width="3.2" fill="none" stroke-linecap="round"/>`})}
  ${handset(860,280,20)}${arm("M800 620 Q760 470 820 360","#f4f2ec",90)}${handAt(840,350,-80,1.25)}<rect x="770" y="540" width="80" height="24" rx="6" fill="#5a3a24"/>${cord("M840 380 Q700 560 520 720")}
  ${deskPhone(400,740,1.3)}<g transform="translate(860 760)"><rect x="-60" y="-110" width="120" height="140" rx="8" fill="#f3efe2"/><circle cx="0" cy="-50" r="34" fill="#2f6b3a"/><rect x="-60" y="-110" width="120" height="20" fill="#e2dccb"/></g>
  <g transform="translate(700 660)">${R(6,i=>`<rect x="${-30+i*10}" y="${-130+rnd(i)*30}" width="6" height="130" fill="${["#c0262d","#2b4c9b","#111","#e9e6de"][i%4]}"/>`)}<rect x="-40" y="-40" width="80" height="80" rx="8" fill="#2a2a2a"/></g>
@@ -178,7 +184,7 @@ const SC=[
  <g transform="translate(830 600)"><path d="M-70 -50 L70 -50 L80 50 L-80 50Z" fill="rgba(220,235,240,.5)" stroke="#fff" stroke-width="3"/>${R(14,i=>`<circle cx="${-60+rnd(i)*120}" cy="${rnd(i,2)*40}" r="12" fill="${["#c0262d","#f2c522","#e07a2a","#3fae5b"][i%4]}"/>`)}</g>
  <g transform="translate(970 560)"><circle cx="0" cy="0" r="40" fill="none" stroke="#c0262d" stroke-width="10"/><path d="M-26 -26 L26 26" stroke="#c0262d" stroke-width="10"/></g>
  ${torso({x:1340,y:560,shirt:"#f2c6d4",cardigan:"#e9b2c4"})}
- ${face({x:1340,y:380,r:-4,hair:"#9a5a32",hairPath:H_PAM,eye:"#4f6a4a",back:PAM_BACK,lx:-14,ly:16,brows:"M-76 -36 Q-50 -46 -22 -40 M22 -40 Q50 -46 76 -36",mouth:`<path d="M-30 90 Q0 98 30 90" fill="none" stroke="#9a4a42" stroke-width="7" stroke-linecap="round"/>`})}
+ ${face({x:1340,y:380,r:-4,hair:"#9a5a32",hairPath:H_PAM,lashes:true,m:{wx:.93,hy:1,jw:80,chw:46,cy:136,es:1.12,ex:46,nl:.82,nw:.82,mw:.95,mh:1.2,blush:.22,skin:["#f8dcc4","#ebbc9c","#cf9476"]},eye:"#4f6a4a",back:PAM_BACK,lx:-14,ly:16,brows:"M-76 -36 Q-50 -46 -22 -40 M22 -40 Q50 -46 76 -36",mouth:`<path d="M-30 90 Q0 98 30 90" fill="none" stroke="#9a4a42" stroke-width="7" stroke-linecap="round"/>`})}
  <g transform="translate(1180 740)"><rect x="-50" y="-120" width="100" height="140" fill="url(#gmetal)"/><rect x="-36" y="-220" width="12" height="120" fill="#fff" transform="rotate(-8)"/><rect x="10" y="-210" width="12" height="110" fill="#fff" transform="rotate(6)"/></g>
  <g transform="translate(860 820) rotate(8)"><path d="M-170 -40 L170 -40 L190 60 L-190 60Z" fill="url(#gmetal)"/><text x="0" y="28" font-size="44" text-anchor="middle" font-family="Arial,sans-serif" fill="#3a3a3a" letter-spacing="3">RECEPTIONIST</text></g>
  <g transform="translate(1520 760)">${R(4,i=>`<rect x="-90" y="${-130+i*40}" width="180" height="110" fill="#fbfbf8" stroke="#ccc" transform="rotate(${-10+i*5})"/>`)}</g>`],
@@ -189,7 +195,9 @@ const SC=[
  <path d="M840 470 Q900 380 1020 400" stroke="#1d1d1d" stroke-width="14" fill="none"/><ellipse cx="840" cy="480" rx="60" ry="30" fill="#1d1d1d"/>
  ${papers(1020,600,6,220)}<rect x="900" y="600" width="140" height="110" rx="10" fill="#3a5aa8"/><path d="M930 610 q40 -40 80 0" fill="#e35a9a"/>
  ${torso({x:440,y:560,s:.95,jacket:"#1a2433",shirt:"#8fb1e0",tie:"#2f4f8f"})}
- ${face({x:440,y:380,s:.95,r:-10,hair:"#1d1612",hairPath:H_RYAN,front:RYAN_CURLS,lx:22,ly:-2,brows:"M-80 -42 Q-50 -56 -20 -44 M20 -44 Q50 -56 80 -42",mouth:`<path d="M-26 86 Q0 96 30 82" fill="none" stroke="#8a4a3a" stroke-width="8" stroke-linecap="round"/>`})}
+ ${face({x:440,y:380,s:.95,r:-10,hair:"#221914",hairPath:H_RYAN,m:{wx:.9,hy:1.1,jw:84,chw:46,cy:152,es:1,ex:46,nl:1.14,nw:.95,mw:.9,mh:1.15,skin:["#eec8a6","#d6a47e","#ad7856"],extra:`<path d="M-90 30 Q-80 70 -60 96 M90 30 Q80 70 60 96" stroke="#8e5e40" stroke-width="5" fill="none" opacity=".3"/>`},stubble:.28,eye:"#7896aa",lx:22,ly:-2,brows:"M-84 -36 Q-52 -46 -18 -40 M18 -40 Q52 -46 84 -36",
+ front:`<path d="M-60 -180 Q-30 -170 -10 -186 Q20 -176 40 -190 Q70 -176 90 -176" stroke="#3a2c22" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-90 -110 Q-60 -140 -20 -128 Q10 -150 50 -128 Q80 -134 96 -110" stroke="#120c09" stroke-width="5" fill="none" opacity=".6"/>`,
+ mouth:`<path d="M-28 84 Q-12 78 0 81 Q12 78 28 84 Q0 87 -28 84Z" fill="#b0675c"/><path d="M-26 85 Q0 102 26 85 Q0 90 -26 85Z" fill="#c8857a"/><path d="M-30 84 Q0 88 30 83" stroke="#6a3026" stroke-width="3" fill="none" stroke-linecap="round"/>`})}
  ${handset(340,420,-24)}${arm("M260 900 Q240 620 300 470","#1a2433",92)}${handAt(330,460,-70,1.2)}${cord("M330 520 Q520 700 760 640 Q900 610 980 690")}
  ${arm("M560 900 Q600 760 700 760","#1a2433",90)}${handAt(720,760,0,1.2)}
  <g opacity=".85">${R(9,i=>`<rect x="${-40+rnd(i)*20}" y="${80+i*90}" width="${300+rnd(i,3)*40}" height="${70+rnd(i,2)*20}" fill="${["#c9b88f","#e9e2cf","#d6c49a"][i%3]}"/>`)}</g>`],
@@ -198,7 +206,7 @@ const SC=[
  <rect x="1180" y="0" width="420" height="900" fill="#e3ddcc"/><path d="M1300 80 Q1260 300 1320 520 L1460 520 Q1500 300 1440 80Z" fill="#5a4a3a"/><path d="M1400 70 Q1380 300 1430 540 L1560 540 Q1580 300 1520 60Z" fill="#7a6a58"/>
  <rect x="0" y="620" width="1600" height="280" fill="#d6c39a"/><rect x="0" y="610" width="1600" height="16" fill="#c4ae82"/>
  ${torso({x:820,y:470,jacket:"#d7c296",shirt:"#d9d2ee",tie:"#4f7a3f",tiePat:"#9cc06a"})}
- ${face({x:820,y:300,hair:"#4a3626",hairPath:H_ANDY,lx:18,ly:4,mouth:`<path d="M-34 88 Q0 96 34 88" fill="none" stroke="#8a4a3a" stroke-width="8" stroke-linecap="round"/>`})}
+ ${face({x:820,y:300,hair:"#4a3626",hairPath:H_ANDY,m:{wx:1.12,hy:.96,jw:104,chw:74,cy:140,es:.8,ex:42,nl:.95,nw:1.25,mw:1.05,blush:.24,skin:["#f6d4bc","#e6b498","#c98c70"],extra:`<path d="M-60 126 Q0 150 60 126" stroke="#b97a5c" stroke-width="3" fill="none" opacity=".45"/><ellipse cx="-70" cy="70" rx="30" ry="22" fill="#fff" opacity=".08"/><ellipse cx="70" cy="70" rx="30" ry="22" fill="#fff" opacity=".06"/>`},lx:18,ly:4,mouth:`<path d="M-34 88 Q0 96 34 88" fill="none" stroke="#8a4a3a" stroke-width="8" stroke-linecap="round"/>`})}
  ${arm("M640 640 Q620 720 700 760","#d7c296",86)}${handAt(720,760,10,1.2)}
  <g transform="translate(1200 620)"><rect x="-190" y="-220" width="380" height="270" rx="14" fill="#1b1c1e"/><rect x="-170" y="-200" width="340" height="230" fill="#26282b"/><rect x="-40" y="50" width="80" height="30" fill="#1b1c1e"/></g>
  <g transform="translate(980 700)"><rect x="-120" y="-30" width="240" height="70" rx="10" fill="#e6e4ea"/><rect x="-100" y="-20" width="200" height="14" fill="#6aa8ff" opacity=".7"/>${R(4,i=>`<rect x="${-80+i*44}" y="-60" width="34" height="30" rx="6" fill="${["#4a8f7a","#d9b04a","#4a5ad9","#3a3a3a"][i]}"/>`)}</g>
