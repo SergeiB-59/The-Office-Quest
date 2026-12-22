@@ -16,7 +16,7 @@ Une seule page, sans installation : ouvrez `index.html` dans un navigateur.
 2. Entrepôt : bon de commande avec la difficulté (Kevin, Jim ou Dwight).
 3. 18 questions, deux par saison, et 5 mini-jeux glissés entre les saisons : basket dans l'entrepôt, Yankee Swap, logo DVD, massage cardiaque, chili de Kevin.
 4. Objectif de Schrute Bucks : chaque question rapporte jusqu'à 3, chaque mini-jeu jusqu'à 9.
-5. Fin : Michael Scott vous recrute, puis dévoile un message vidéo.
+5. Fin : Michael Scott vous recrute, puis son message vidéo se lance tout seul.
 
 Aussi : une salle de pause pour rejouer chaque mini-jeu (dont Flonkerton et Pretzel Day), et une rame par saison pour jouer les 8 questions d'une saison.
 
@@ -31,4 +31,4 @@ Aussi : une salle de pause pour rejouer chaque mini-jeu (dont Flonkerton et Pret
 - Mode admin : bouton « Admin » en bas à droite (pour l'animateur de la soirée).
 - `tools/build-pc.py` : assemble tout en un seul fichier HTML pour PC, vidéo comprise : `python3 tools/build-pc.py quiz.html michael-scott.mp4`.
 
-La vidéo de fin n'est pas dans ce dépôt. Sans la version PC assemblée, elle se lit depuis `michael-scott.mp4` placé à côté de `index.html`, ou depuis le bouton « Régie » en bas de l'entrepôt.
+La vidéo de fin est `michael-scott.mp4`, à côté de `index.html` (compressée pour le web, 41 s). Le bouton « Régie » en bas de l'entrepôt permet d'en charger une autre.

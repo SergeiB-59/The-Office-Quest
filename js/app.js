@@ -184,12 +184,12 @@ const recruit=()=>{const tot=total(),ok=tot>=g.goal,max=MAX;
  <div id="tvzone"></div>
  <div class="foot" style="justify-content:center"><button class="btn" id="again">Nouvelle partie</button></div>`;
  $("again").addEventListener("click",home);$("reveal").addEventListener("click",reveal);
- if(ok)confetti();pop("Michael Scott",ok?"Vous êtes embauché ! Et pas comme Ryan, l'intérimaire. Pour de vrai.":"Je vous embauche quand même. Ne dites rien à Jan.",4200);
+ setTimeout(()=>{if($("reveal")&&!$("reveal").disabled)reveal()},3200);if(ok)confetti();pop("Michael Scott",ok?"Vous êtes embauché ! Et pas comme Ryan, l'intérimaire. Pour de vrai.":"Je vous embauche quand même. Ne dites rien à Jan.",4200);
  $("memo").scrollIntoView({behavior:"smooth",block:"start"});snap()};
 const reveal=async()=>{$("reveal").disabled=true;const z=$("tvzone");
  z.innerHTML=`<div class="tv"><video id="vid" controls playsinline></video></div><div class="tvcart"></div>`;
  const v=$("vid");const fallback=async()=>{const b=vblob||await getVideo();if(b){v.onerror=null;v.src=URL.createObjectURL(b);v.play().catch(()=>{})}else z.innerHTML=`<div class="tv"><div class="ph">La cassette n'est pas dans le magnétoscope.<br>Placez « ${VIDEO_FILE} » à côté de la page, ou chargez-la avec le bouton Régie en bas de l'entrepôt.</div></div><div class="tvcart"></div>`};
- v.onerror=fallback;v.src=VIDEO_DATA||VIDEO_FILE;v.play().catch(()=>{});z.scrollIntoView({behavior:"smooth",block:"center"})};
+ v.onerror=fallback;v.src=VIDEO_DATA||VIDEO_FILE;v.play().catch(()=>{});$("reveal").textContent="Le message de Michael ▼";z.scrollIntoView({behavior:"smooth",block:"center"})};
 
 /* animations */
 const punch=()=>{const r=$("stamp").getBoundingClientRect();for(let k=0;k<10;k++){const p=document.createElement("i");p.className="hp";p.style.left=r.left+r.width/2+"px";p.style.top=r.top+r.height/2+"px";p.style.setProperty("--x",(Math.random()*240-120)+"px");p.style.setProperty("--y",(Math.random()*-160-20)+"px");document.body.append(p);setTimeout(()=>p.remove(),1700)}};
