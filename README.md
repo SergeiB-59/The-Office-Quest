@@ -14,9 +14,9 @@ Une seule page, sans installation : ouvrez `index.html` dans un navigateur.
 
 1. Générique d'ouverture (bouton pour le passer). Un fichier `generique.mp3` placé à côté de la page sert de musique, s'il existe.
 2. Entrepôt : bon de commande avec la difficulté (Kevin, Jim ou Dwight).
-3. 18 questions, deux par saison, et 5 mini-jeux glissés entre les saisons : basket dans l'entrepôt, Yankee Swap, logo DVD, massage cardiaque, chili de Kevin.
+3. 18 questions, deux par saison, et 6 mini-jeux glissés entre les saisons : basket dans l'entrepôt, Yankee Swap, logo DVD, bureau emballé, exercice d'évacuation, duel de vente contre une IA.
 4. Objectif de Schrute Bucks : chaque question rapporte jusqu'à 3, chaque mini-jeu jusqu'à 9.
-5. Fin : Michael rend sa décision, puis le joueur insère lui-même la cassette dans le magnétoscope de la salle de réunion et la télé grésille, s'éteint, puis la vidéo de recrutement se lance en plein écran. Pendant la partie, chaque mini-jeu rend un morceau de la cassette (3 étapes : entretien préliminaire, tests pratiques, entretien final).
+5. Fin : Michael rend sa décision, puis le joueur insère lui-même la cassette dans le magnétoscope de la salle de réunion et la télé grésille, s'éteint, puis la vidéo de recrutement se lance en plein écran. Pendant la partie, chaque mini-jeu rend un morceau de la cassette (6 morceaux) (3 étapes : entretien préliminaire, tests pratiques, entretien final).
 
 Aussi : une salle de pause pour rejouer chaque mini-jeu (dont Flonkerton et Pretzel Day), et une rame par saison pour jouer les 8 questions d'une saison.
 

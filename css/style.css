@@ -355,3 +355,25 @@ body.act3::after{content:"";position:fixed;inset:0;pointer-events:none;backgroun
 #vclose:hover{background:rgba(255,255,255,.32)}
 body.vfull{overflow:hidden}
 @keyframes vfin{from{opacity:0}}
+/* duel de vente contre l'IA */
+.vente{padding:14px;font-size:15px;background:var(--paper);color:var(--ink);border-radius:8px;text-align:left}
+.vscore{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:center;margin-bottom:10px}
+.vscore>div{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.vscore b{font-size:13px}.vscore em{font:700 20px "Courier Prime",monospace;font-style:normal;min-width:2.5ch;text-align:right}
+.vbar{height:12px;background:rgba(0,0,0,.12);border-radius:6px;overflow:hidden}.vbar i{display:block;height:100%;background:var(--green);transition:width .4s}
+.vscore .ai .vbar i{background:#5a6b7d}.vscore .ai b{color:#5a6b7d}
+.vtime{font:700 22px "Courier Prime",monospace;color:var(--red)}
+.vfeed{min-height:1.5em;margin:0 0 8px;font-weight:600}.vfeed.ok{color:var(--green)}.vfeed.ko{color:var(--red)}.vfeed.half{color:#9a6a00}
+.vcall{background:#fff;border:2px solid #1d1b18;border-radius:8px;padding:12px 14px;box-shadow:4px 4px 0 rgba(0,0,0,.15)}.vcall.ring{animation:vring .35s}
+.vcall.idle{min-height:150px;display:grid;place-items:center;color:var(--soft)}
+@keyframes vring{0%{transform:translateX(-6px) rotate(-1deg)}50%{transform:translateX(6px) rotate(1deg)}100%{transform:none}}
+.vwho{margin:0;font-weight:700}.vwho small{font-weight:400;color:var(--soft)}
+.vq{margin:6px 0 8px;font:400 19px/1.35 "Courier Prime",monospace}
+.vclk{height:5px;background:#eee;border-radius:3px;overflow:hidden;margin-bottom:8px}.vclk i{display:block;height:100%;background:var(--red);width:100%}
+.vstep{margin:0 0 6px;font-weight:700}.vstep small{font-weight:400;color:var(--soft)}
+.vopts{display:grid;gap:8px}.vopts.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.vopts.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vopts button{font:600 15px "Work Sans",sans-serif;text-align:left;padding:10px 12px;border:2px solid #1d1b18;border-radius:6px;background:var(--manila);cursor:pointer;display:flex;gap:8px;align-items:center}
+.vopts button:hover{background:var(--note)}
+.vopts kbd{font:700 12px "Courier Prime",monospace;background:#1d1b18;color:#fff;border-radius:3px;padding:1px 6px}
+.vai{margin:10px 0 0;font:400 14px "Courier Prime",monospace;color:#5a6b7d;min-height:1.4em}
+@media(max-width:600px){.vscore{grid-template-columns:1fr}.vq{font-size:17px}}

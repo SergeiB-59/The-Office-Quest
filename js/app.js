@@ -85,7 +85,7 @@ const runIntro=async()=>{$("startintro").disabled=true;const m=$("music");const 
 $("startintro").addEventListener("click",runIntro);$("skip").addEventListener("click",endIntro);
 
 /* bon de commande */
-const PER=2,MINI={0:"basket",1:"swap",3:"dvd",4:"cpr",6:"chili"},MAX=PER*9*3+Object.keys(MINI).length*9;
+const PER=2,MINI={0:"basket",1:"swap",3:"dvd",4:"farce",6:"evac",7:"vente"},MAX=PER*9*3+Object.keys(MINI).length*9;
 const DIF=[["Niveau Kevin",1,"Questions faciles",.5],["Niveau Jim",2,"Questions moyennes",.55],["Niveau Dwight",3,"Les plus dures",.6]];
 let ch={f:store.dif??1};
 const goalOf=f=>Math.ceil(MAX*DIF[f][3]);
@@ -108,6 +108,7 @@ const TEASE=[["Dwight Schrute","Premier morceau. J'ai cassé la cassette pour ga
  ["Pam Beesly","Michael a tourné sa vidéo de recrutement trois fois. Il a accroché des guirlandes partout et il a demandé à Oscar comment on dit « joyeux Noël » en français."],
  ["Jim Halpert","J'ai vu un bout de la vidéo. Je ne dirai rien. Mais ce n'est pas une vidéo de recrutement comme les autres. (regarde la caméra)"],
  ["Kevin Malone","Michael dit que c'est son meilleur film depuis Threat Level Midnight. Il a pleuré en la regardant. Deux fois."],
+ ["Angela Martin","Michael m'a demandé de relire le texte de sa vidéo. Il y avait quarante-deux fautes. J'en ai laissé une, par charité."],
  ["Michael Scott","La cassette est complète. Mais je ne la mets pas dans le magnétoscope avant la fin de votre entretien final. Ce qu'il y a dessus, je ne l'ai jamais dit à personne. Même pas à Jan."]];
 const actOf=i=>{const n=g.items.length;return i<n/3?0:i<2*n/3?1:2};
 /* cassette en N morceaux : les morceaux gagnés sont pleins, les autres en pointillé */
