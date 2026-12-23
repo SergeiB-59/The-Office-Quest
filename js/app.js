@@ -47,6 +47,11 @@ const match=(input,al)=>{const t=tight(input),w=" "+norm(input)+" ";if(!t)return
 
 /* points */
 const bucks=()=>$("bucks").textContent=store.bucks;
+/* remise à zéro des points, avec confirmation */
+$("zero").addEventListener("click",()=>{$("zero").hidden=true;$("zask").hidden=false;$("zno").focus()});
+$("zno").addEventListener("click",()=>{$("zask").hidden=true;$("zero").hidden=false});
+$("zyes").addEventListener("click",()=>{store.bucks=0;store.best={};save();bucks();$("zask").hidden=true;$("zero").hidden=false;
+ if(g&&g.kind==="run"){g.res=g.res.map(x=>x==null?x:0);g.bonus=0}else if(!g)home();pop("Dwight Schrute","Compteur remis à zéro. J'ai noté l'heure exacte. Pour le dossier.",3200)});
 const setDays=reset=>{const s=$("sign");if(reset){days=0;s.classList.remove("reset");void s.offsetWidth;s.classList.add("reset")}else days++;$("days").textContent=days};
 
 /* fichiers à placer à côté de la page (version PC) */

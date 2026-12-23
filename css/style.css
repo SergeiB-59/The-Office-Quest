@@ -377,3 +377,7 @@ body.vfull{overflow:hidden}
 .vopts kbd{font:700 12px "Courier Prime",monospace;background:#1d1b18;color:#fff;border-radius:3px;padding:1px 6px}
 .vai{margin:10px 0 0;font:400 14px "Courier Prime",monospace;color:#5a6b7d;min-height:1.4em}
 @media(max-width:600px){.vscore{grid-template-columns:1fr}.vq{font-size:17px}}
+.zero,.zask button{font:600 12px "Work Sans",sans-serif;background:rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.25);border-radius:4px;padding:3px 8px;cursor:pointer;color:var(--ink)}
+.zero{display:block;margin-top:8px}.zero:hover,.zask button:hover{background:rgba(0,0,0,.16)}
+.zask{display:block;margin-top:8px;font:600 13px "Work Sans",sans-serif}
+.zero[hidden],.zask[hidden]{display:none}
