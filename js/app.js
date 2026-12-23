@@ -225,14 +225,28 @@ const insert=()=>{const c=$("reveal");if(!c||c.disabled)return;c.disabled=true;
  const v=document.createElement("video");v.id="vid";v.controls=true;v.setAttribute("playsinline","");v.preload="auto";v.src=VIDEO_DATA||VIDEO_FILE;v.style.display="none";$("screen").append(v);const pp=v.play();if(pp)pp.then(()=>{if(vPending===v)v.pause()}).catch(()=>{});vPending=v;
  const s=c.getBoundingClientRect(),t=document.querySelector(".vcr .slot").getBoundingClientRect();
  c.style.setProperty("--dx",(t.left+t.width/2-(s.left+s.width/2))+"px");c.style.setProperty("--dy",(t.top+t.height/2-(s.top+s.height/2))+"px");c.classList.add("in");
- setTimeout(()=>{$("led").classList.add("on");document.querySelector(".vcr .clock").textContent="PLAY";$("screen").classList.add("static")},950);
- setTimeout(reveal,1900)};
+ const au=crackle();
+ setTimeout(()=>{$("led").classList.add("on");document.querySelector(".vcr .clock").textContent="PLAY";$("screen").classList.add("static");au.start()},950);
+ setTimeout(()=>{au.stop();const sc=$("screen");sc.classList.remove("static");sc.classList.add("off")},2500);
+ setTimeout(reveal,3100)};
+/* grésillement de télé, synthétisé (bruit blanc filtré) */
+const crackle=()=>{let ctx,src,gn;try{ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return{start(){},stop(){}}}
+ return{start(){try{const n=ctx.sampleRate*2,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let k=0;k<n;k++)d[k]=(Math.random()*2-1)*(Math.random()<.04?1:.35);
+  src=ctx.createBufferSource();src.buffer=b;src.loop=true;const f=ctx.createBiquadFilter();f.type="bandpass";f.frequency.value=2600;f.Q.value=.6;gn=ctx.createGain();gn.gain.value=.22;src.connect(f).connect(gn).connect(ctx.destination);src.start()}catch(e){}},
+  stop(){try{gn.gain.setTargetAtTime(0,ctx.currentTime,.05);setTimeout(()=>{src.stop();ctx.close()},400)}catch(e){}}}};
+/* la vidéo en plein écran ; à la fin (ou avec ✕) elle revient dans la télé */
+const fullOn=v=>{let o=$("vfull");if(!o){o=document.createElement("div");o.id="vfull";o.innerHTML=`<button id="vclose" aria-label="Fermer la vidéo">✕</button>`;document.body.append(o);$("vclose").addEventListener("click",()=>fullOff(v))}
+ o.prepend(v);o.hidden=false;document.body.classList.add("vfull");const r=o.requestFullscreen||o.webkitRequestFullscreen;if(r)try{const q=r.call(o);if(q&&q.catch)q.catch(()=>{})}catch(e){}
+ v.onended=()=>fullOff(v)};
+const fullOff=v=>{const o=$("vfull");if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document).catch?.(()=>{});
+ const sc=$("screen");if(sc){sc.classList.remove("off");sc.append(v)}if(o)o.hidden=true;document.body.classList.remove("vfull")};
+document.addEventListener("fullscreenchange",()=>{const o=$("vfull");if(o&&!o.hidden&&!document.fullscreenElement){const v=$("vid");if(v)fullOff(v)}});
 let vPending=null;
 const reveal=async()=>{const z=$("tvzone");if($("reveal"))$("reveal").disabled=true;
  if(!$("screen"))z.innerHTML=`<div class="tv"><div class="crt" id="screen"></div><span class="tvbrand">Sanyo</span></div><div class="vcr"><span class="slot"></span><span class="led on" id="led"></span><span class="clock">PLAY</span></div><div class="tvcart"><i></i><i></i></div>`;
  const sc=$("screen");sc.classList.remove("static");[...sc.children].forEach(e=>{if(e!==vPending)e.remove()});const vv=vPending||Object.assign(document.createElement("video"),{id:"vid",controls:true});vv.setAttribute("playsinline","");vPending=null;vv.style.display="";vv.currentTime=0;sc.append(vv);
  const v=$("vid");const fallback=async()=>{const b=vblob||await getVideo();if(b){v.onerror=null;v.src=URL.createObjectURL(b);v.play().catch(()=>{})}else sc.innerHTML=`<div class="ph">La cassette est vide.<br>Placez « ${VIDEO_FILE} » à côté de la page, ou chargez-la avec le bouton Admin en bas à droite.</div>`};
- v.onerror=fallback;if(!v.src)v.src=VIDEO_DATA||VIDEO_FILE;if(v.error)fallback();v.play().catch(()=>{});z.scrollIntoView({behavior:"smooth",block:"center"})};
+ v.onerror=fallback;if(!v.src)v.src=VIDEO_DATA||VIDEO_FILE;if(v.error)fallback();fullOn(v);v.play().catch(()=>{})};
 
 /* animations */
 const punch=()=>{const r=$("stamp").getBoundingClientRect();for(let k=0;k<10;k++){const p=document.createElement("i");p.className="hp";p.style.left=r.left+r.width/2+"px";p.style.top=r.top+r.height/2+"px";p.style.setProperty("--x",(Math.random()*240-120)+"px");p.style.setProperty("--y",(Math.random()*-160-20)+"px");document.body.append(p);setTimeout(()=>p.remove(),1700)}};
