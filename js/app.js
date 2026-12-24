@@ -151,6 +151,7 @@ const interview=(a,cb)=>{const S=IV[a];if(!S)return cb();if(stopMJ){stopMJ();sto
   ans.querySelectorAll("button").forEach(bt=>bt.addEventListener("click",async()=>{const [o,r,sc]=opts[+bt.dataset.i];ans.innerHTML="";await say(o,"me");g.compat+=sc;g.cn++;gauge();await say(r);res()}));ans.querySelector("button").focus({preventScroll:true})});
  (async()=>{for(const l of S.intro)await say(l);for(const q of S.q)await ask(q);for(const l of S.outro||[])await say(l);
   ans.innerHTML=`<button class="btn" id="ivgo">${a===0?"Passer aux questions →":"Continuer l'entretien →"}</button>`;$("ivgo").addEventListener("click",cb);$("ivgo").focus({preventScroll:true});snap()})()};
+const GIFT=`<svg class="giftsvg" viewBox="0 0 120 120" aria-hidden="true"><rect x="16" y="50" width="88" height="62" rx="4" fill="#c0262d"/><rect x="10" y="36" width="100" height="20" rx="4" fill="#d8323a"/><rect x="53" y="36" width="14" height="76" fill="#f2c522"/><rect x="10" y="42" width="100" height="8" fill="#f2c522" opacity=".0"/><path d="M60 36 C40 10 20 22 34 34 C40 38 52 37 60 36Z M60 36 C80 10 100 22 86 34 C80 38 68 37 60 36Z" fill="#f2c522" stroke="#b8860b" stroke-width="2"/><circle cx="60" cy="36" r="6" fill="#e0b21a"/></svg>`;
 const actOf=i=>{const n=g.items.length;return i<n/3?0:i<2*n/3?1:2};
 /* cassette en N morceaux : les morceaux gagnés sont pleins, les autres en pointillé */
 let tapeId=0;const tapeSVG=(got,N,cls="")=>{N=Math.max(N,1);const w=150/N;let p="";
@@ -182,6 +183,7 @@ const total=()=>g.res.reduce((a,b)=>a+(b||0),0)+(g.bonus||0);
 let shuffled=[],stopMJ=null;
 const draw=anim=>{const m=$("memo"),n=g.items.length;if(stopMJ){stopMJ();stopMJ=null}
  if(g.i>=n){setAct(null);return g.kind==="run"?recruit():g.kind==="mg"?home():verdict()}
+ if(g.kind==="run"&&g.act===0&&!g.gift1)return card(`<p class="actn">Avant de commencer</p>${GIFT}<h2 class="actt">Un cadeau de bienvenue</h2><p class="actd">Pour vous remercier d'avoir accepté cet entretien, Dunder Mifflin Scranton vous offre un cadeau de bienvenue. Il va vous être remis maintenant.</p><p class="actd small">Ouvrez-le, puis cliquez pour commencer.</p>`,"J'ai mon cadeau, on commence →",()=>{g.gift1=true;draw(true)},"gift");
  if(g.kind==="run"&&g.act!=null&&actOf(g.i)>=g.act)return actCard(actOf(g.i));
  const dots=`<div class="dots">${g.items.map((it,k)=>`<i class="${it.mg?"mg ":""}${g.res[k]==null?"":it.mg?(g.res[k]>=6?"ok":g.res[k]>=3?"half":"ko"):g.res[k]===3?"ok":g.res[k]===1?"half":"ko"}${k===g.i?" cur":""}"></i>`).join("")}</div>`;
  const gb=g.kind==="run"?`<span>But :</span><span>${total()} / ${g.goal} Schrute Bucks<span class="goalbar"><i style="width:${Math.min(100,total()/g.goal*100)}%"></i></span></span><span>Cassette :</span><span class="tapemini">${tapeSVG(g.tape,g.nt)}</span>`:"";
@@ -254,12 +256,13 @@ const recruit=()=>{const tot=total(),ok=tot>=g.goal,max=MAX;
  <p><b>${tot} Schrute Buck${tot>1?"s":""}</b> sur ${max} possibles. Il en fallait ${g.goal}.</p>
  <p>${ok?"Je ne vais pas tourner autour du pot : vous êtes la meilleure recrue que cette agence ait vue depuis… moi. Bienvenue chez Dunder Mifflin Scranton. Votre poste : assistant du directeur régional. Ne le dites pas à Dwight.":"Techniquement, c'est raté. Mais ici, on ne regarde pas les chiffres, on regarde le cœur. Et puis Toby est toujours là, alors j'ai besoin d'alliés. Vous êtes embauché quand même. Votre poste : stagiaire au comité des fêtes."}</p>
  <p class="sig">Michael Scott</p></div></div>
- <div class="confroom"><p class="actn">Salle de réunion</p><p class="actd">Michael vous a laissé sa vidéo de recrutement. La cassette est recollée. À vous de la mettre dans le magnétoscope.</p>
+ <div class="giftend" id="giftend"><p class="actn">Avant le message de Michael</p>${GIFT}<h3 class="actt">Un dernier cadeau</h3><p class="actd">Pour vous remercier, et vous souhaiter la bienvenue dans l'équipe, un dernier cadeau va vous être remis.</p><button class="btn" id="giftok">J'ai reçu mon cadeau →</button></div>
+ <div class="confroom" id="confroom" hidden><p class="actn">Salle de réunion</p><p class="actd">Michael vous a laissé sa vidéo de recrutement. La cassette est recollée. À vous de la mettre dans le magnétoscope.</p>
  <div id="tvzone"><div class="tv"><div class="crt" id="screen"><span class="av">AV 1</span></div><span class="tvbrand">Sanyo</span></div>
  <div class="vcr"><span class="slot"></span><span class="led" id="led"></span><span class="clock">--:--</span></div><div class="tvcart"><i></i><i></i></div></div>
  <button class="cass" id="reveal" aria-label="Insérer la cassette dans le magnétoscope">${tapeSVG(g.nt||5,g.nt||5,"join")}<span>Cliquez pour insérer la cassette</span></button></div>
  <div class="foot" style="justify-content:center"><button class="btn" id="again">Nouvelle partie</button></div>`;
- $("again").addEventListener("click",home);$("reveal").addEventListener("click",insert);
+ $("again").addEventListener("click",home);$("reveal").addEventListener("click",insert);$("giftok").addEventListener("click",()=>{$("giftend").hidden=true;$("confroom").hidden=false;$("confroom").scrollIntoView({behavior:"smooth",block:"start"})});
  if(ok)confetti();pop("Michael Scott",ok?"Vous êtes embauché ! Et pas comme Ryan, l'intérimaire. Pour de vrai.":"Je vous embauche quand même. Ne dites rien à Jan.",4200);
  $("memo").scrollIntoView({behavior:"smooth",block:"start"});snap()};
 /* la cassette glisse dans le magnétoscope, la télé s'allume */
@@ -284,7 +287,7 @@ const fullOff=v=>{const o=$("vfull");if(document.fullscreenElement||document.web
  const sc=$("screen");if(sc){sc.classList.remove("off");sc.append(v)}if(o)o.hidden=true;document.body.classList.remove("vfull")};
 document.addEventListener("fullscreenchange",()=>{const o=$("vfull");if(o&&!o.hidden&&!document.fullscreenElement){const v=$("vid");if(v)fullOff(v)}});
 let vPending=null;
-const reveal=async()=>{const z=$("tvzone");if($("reveal"))$("reveal").disabled=true;
+const reveal=async()=>{const z=$("tvzone");if($("confroom"))$("confroom").hidden=false;if($("giftend"))$("giftend").hidden=true;if($("reveal"))$("reveal").disabled=true;
  if(!$("screen"))z.innerHTML=`<div class="tv"><div class="crt" id="screen"></div><span class="tvbrand">Sanyo</span></div><div class="vcr"><span class="slot"></span><span class="led on" id="led"></span><span class="clock">PLAY</span></div><div class="tvcart"><i></i><i></i></div>`;
  const sc=$("screen");sc.classList.remove("static");[...sc.children].forEach(e=>{if(e!==vPending)e.remove()});const vv=vPending||Object.assign(document.createElement("video"),{id:"vid",controls:true});vv.setAttribute("playsinline","");vPending=null;vv.style.display="";vv.currentTime=0;sc.append(vv);
  const v=$("vid");const fallback=async()=>{const b=vblob||await getVideo();if(b){v.onerror=null;v.src=URL.createObjectURL(b);v.play().catch(()=>{})}else sc.innerHTML=`<div class="ph">La cassette est vide.<br>Placez « ${VIDEO_FILE} » à côté de la page, ou chargez-la avec le bouton Admin en bas à droite.</div>`};

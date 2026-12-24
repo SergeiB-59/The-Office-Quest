@@ -401,3 +401,10 @@ body.vfull{overflow:hidden}
 .ivans{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px;min-height:44px}
 .ivans .btn{text-align:left}
 @media(max-width:600px){.ivhead{flex-wrap:wrap}.ivhead small{display:none}.ivgauge{min-width:0;flex:1 1 100%;text-align:left}.ivgauge small{letter-spacing:.04em}.ivb{max-width:95%}}
+/* cadeaux remis pendant la soirée */
+.giftsvg{display:block;width:120px;height:120px;margin:6px auto 4px;animation:gbob 1.8s ease-in-out infinite}
+@keyframes gbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.actcard.gift .actt{color:var(--red)}
+.giftend{text-align:center;margin:26px 0 0;padding:18px 12px 22px;border:3px dashed var(--red);border-radius:8px;background:rgba(192,38,45,.05)}
+.giftend .actt{font-size:clamp(28px,5vw,42px)}
+.giftend[hidden],.confroom[hidden]{display:none}
