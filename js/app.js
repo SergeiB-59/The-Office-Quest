@@ -109,12 +109,48 @@ $("go").addEventListener("click",()=>{const items=pickRun(PER,DIF[ch.f][1]);g={k
 const ACTS=[["Étape 1","L'entretien préliminaire","Le comité de recrutement de Dunder Mifflin Scranton vous reçoit. Michael a insisté pour être, à lui seul, tout le comité."],
  ["Étape 2","Les tests pratiques","Questions techniques et mises en situation. Dwight évalue. Il a un chronomètre et un dossier à votre nom."],
  ["Étape 3","L'entretien final","Dernière ligne droite avant la décision du directeur régional. La salle de réunion est réservée, et quelqu'un a sorti la télé sur son chariot."]];
-const TEASE=[["Dwight Schrute","Premier morceau. J'ai cassé la cassette pour garantir l'impartialité du recrutement. Personne ne doit voir la vidéo avant la décision finale. Moi non plus. Surtout moi."],
+const TEASE=[["Dwight Schrute","Premier morceau. J'ai divisé la cassette par souci d'équité : chaque morceau se mérite. Personne ne doit voir la vidéo avant la décision finale. Moi non plus. Surtout moi."],
  ["Pam Beesly","Michael a tourné sa vidéo de recrutement trois fois. Il a accroché des guirlandes partout et il a demandé à Oscar comment on dit « joyeux Noël » en français."],
  ["Jim Halpert","J'ai vu un bout de la vidéo. Je ne dirai rien. Mais ce n'est pas une vidéo de recrutement comme les autres. (regarde la caméra)"],
  ["Kevin Malone","Michael dit que c'est son meilleur film depuis Threat Level Midnight. Il a pleuré en la regardant. Deux fois."],
  ["Angela Martin","Michael m'a demandé de relire le texte de sa vidéo. Il y avait quarante-deux fautes. J'en ai laissé une, par charité."],
  ["Michael Scott","La cassette est complète. Mais je ne la mets pas dans le magnétoscope avant la fin de votre entretien final. Ce qu'il y a dessus, je ne l'ai jamais dit à personne. Même pas à Jan."]];
+/* ---------- l'entretien avec ORDI-RH, l'IA recruteuse installée par le siège ---------- */
+const IV=[
+ {intro:["Bonjour. Je suis ORDI-RH, le logiciel de recrutement installé par le siège pour « fluidifier les embauches ».","M. Scott a tenu à rester dans la pièce. Il dit qu'il est mon « coprésentateur »."],
+  q:[["Quelle est votre plus grande qualité ?",[["Je suis perfectionniste.","Réponse détectée dans 94 % des entretiens. Originalité : faible. M. Scott applaudit quand même.",4],
+     ["Je fais d'excellentes imitations.","M. Scott réclame une démonstration. Pic d'enthousiasme enregistré. Productivité prévue : en baisse.",9],
+     ["Je sais vendre du papier.","Mot-clé reconnu : PAPIER. Compatibilité +12 %. Dwight hoche la tête depuis le couloir.",8]]],
+   ["Où vous voyez-vous dans cinq ans ?",[["À votre place.","Je suis un logiciel. Ma place est un serveur dans un placard à balais. Ambition notée.",6],
+     ["Directeur régional adjoint.","Dwight demande de préciser : adjoint DU directeur régional, ou directeur régional adjoint ? Il insiste beaucoup.",8],
+     ["Ici, près du radiateur.","Réponse réaliste. M. Scott trouve ça « très humain ». Je ne sais pas ce que cela veut dire.",7]]],
+   ["Un collègue emballe votre bureau en papier cadeau. Que faites-vous ?",[["Je prépare ma vengeance.","Dwight vous adresse un clin d'œil. C'est la première fois que je le vois cligner des yeux.",8],
+     ["Je regarde la caméra.","Quelle caméra ? … Il y a une caméra dans cette pièce ?",9],
+     ["J'en parle aux RH.","Toby vous remercie. Personne ne l'avait jamais fait. Il essuie une larme.",5]]]]},
+ {intro:["Reprise de l'entretien. M. Scott a apporté des bretzels. Je ne mange pas. Il insiste."],
+  q:[["Mise en situation : un client hurle au téléphone.",[["Je lui offre une ramette.","Marge : négative. Sympathie : maximale. M. Scott veut vous faire un câlin.",7],
+     ["Je le passe à Stanley.","Stanley fait ses mots croisés. Le client attend toujours.",6],
+     ["Je hurle plus fort que lui.","Méthode Schrute détectée. Efficacité : 100 %. Plaintes : 100 %.",8]]],
+   ["Savez-vous travailler en équipe ?",[["Oui, si je suis le chef.","M. Scott : « C'est exactement ce que j'aurais répondu. » Ce n'est pas un compliment.",7],
+     ["J'ai organisé la fête de Noël.","Le comité des fêtes demande votre numéro. Angela demande votre départ.",8],
+     ["Je préfère l'entrepôt, seul.","Darryl approuve. Il vous montre où sont cachés les bons biscuits.",7]]]]},
+ {intro:["Dernière partie de l'entretien. M. Scott a mis sa cravate porte-bonheur. Elle a une tache de chili."],
+  q:[["Pourquoi Dunder Mifflin ?",[["Pour l'ambiance familiale.","Famille : dysfonctionnelle. Correspondance : parfaite.",8],
+     ["Pour la sécurité de l'emploi.","… Je change de sujet.",5],
+     ["Pour Michael.","M. Scott quitte la pièce. Il revient. Il a les yeux rouges. « C'est la poussière. »",10]]]],
+  outro:["Analyse en cours…","Compatibilité : 103 %. Erreur : valeur impossible.","M. Scott vient de me débrancher. Il veut annoncer le résultat lui-même. Au revoir."]}];
+const ORDI=`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="40" rx="6" fill="#d9d2bf" stroke="#1d1b18" stroke-width="3"/><rect x="12" y="11" width="40" height="29" rx="3" fill="#123a2a"/><rect class="oe" x="21" y="19" width="6" height="7" fill="#6ee08a"/><rect class="oe" x="37" y="19" width="6" height="7" fill="#6ee08a"/><rect class="om" x="25" y="31" width="14" height="3" fill="#6ee08a"/><rect x="24" y="46" width="16" height="6" fill="#bdb5a0" stroke="#1d1b18" stroke-width="3"/><rect x="14" y="52" width="36" height="6" rx="2" fill="#d9d2bf" stroke="#1d1b18" stroke-width="3"/></svg>`;
+const interview=(a,cb)=>{const S=IV[a];if(!S)return cb();if(stopMJ){stopMJ();stopMJ=null}g.compat=g.compat||0;g.cn=g.cn||0;
+ const m=$("memo");m.innerHTML=`<div class="iv"><div class="ivhead"><span class="ivava">${ORDI}</span><div><b>ORDI-RH</b><small>Logiciel de recrutement · installé par le siège</small></div><div class="ivgauge"><small>Compatibilité</small><span><i></i></span><em>–</em></div></div><div class="ivlog" id="ivlog"></div><div class="ivans" id="ivans"></div></div>`;
+ m.classList.remove("drop");void m.offsetWidth;m.classList.add("drop");scrollTo({top:0,behavior:"smooth"});
+ const log=$("ivlog"),ans=$("ivans"),gauge=()=>{const v=g.cn?Math.round(g.compat/g.cn*10):0;m.querySelector(".ivgauge i").style.width=Math.min(100,v)+"%";m.querySelector(".ivgauge em").textContent=g.cn?v+" %":"–"};gauge();
+ const say=(txt,who="ai")=>new Promise(res=>{const b=document.createElement("p");b.className="ivb "+who;
+  if(who==="ai"){b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';log.append(b);m.querySelector(".ivava").classList.add("talk");setTimeout(()=>{b.textContent=txt;m.querySelector(".ivava").classList.remove("talk");res()},Math.min(1500,500+txt.length*12))}
+  else{b.textContent=txt;log.append(b);res()}b.scrollIntoView({block:"nearest",behavior:"smooth"})});
+ const ask=([q,opts])=>new Promise(async res=>{await say(q);ans.innerHTML=opts.map(([o],i)=>`<button class="btn" data-i="${i}">${o}</button>`).join("");
+  ans.querySelectorAll("button").forEach(bt=>bt.addEventListener("click",async()=>{const [o,r,sc]=opts[+bt.dataset.i];ans.innerHTML="";await say(o,"me");g.compat+=sc;g.cn++;gauge();await say(r);res()}));ans.querySelector("button").focus({preventScroll:true})});
+ (async()=>{for(const l of S.intro)await say(l);for(const q of S.q)await ask(q);for(const l of S.outro||[])await say(l);
+  ans.innerHTML=`<button class="btn" id="ivgo">${a===0?"Passer aux questions →":"Continuer l'entretien →"}</button>`;$("ivgo").addEventListener("click",cb);$("ivgo").focus({preventScroll:true});snap()})()};
 const actOf=i=>{const n=g.items.length;return i<n/3?0:i<2*n/3?1:2};
 /* cassette en N morceaux : les morceaux gagnés sont pleins, les autres en pointillé */
 let tapeId=0;const tapeSVG=(got,N,cls="")=>{N=Math.max(N,1);const w=150/N;let p="";
@@ -127,8 +163,8 @@ const card=(html,btn,cb,cls="")=>{if(stopMJ){stopMJ();stopMJ=null}const m=$("mem
  m.classList.remove("drop");void m.offsetWidth;m.classList.add("drop");$("cont").addEventListener("click",cb);$("cont").focus({preventScroll:true});scrollTo({top:0,behavior:"smooth"});snap()};
 const setAct=a=>{document.body.classList.remove("act1","act2","act3");if(a!=null)document.body.classList.add("act"+(a+1))};
 const actCard=a=>{const [n,t,d]=ACTS[a];setAct(a);
- const intro=a===0?`<p class="mlet">« Bienvenue dans le processus de recrutement de Dunder Mifflin Scranton. C'est Michael. À la fin, je vous ai préparé une vidéo de recrutement, avec un petit quelque chose pour Noël. Le problème, c'est que Dwight a cassé la cassette en ${g.nt} morceaux “pour garantir l'impartialité”. Chaque épreuve pratique vous en rend un. »</p>`:"";
- card(`<p class="actn">${n}</p><h2 class="actt">${t}</h2>${intro}<p class="actd">${d}</p>${tapeSVG(g.tape,g.nt)}<p class="actd small">${g.tape} morceau${g.tape>1?"x":""} de cassette sur ${g.nt}</p>`,a===0?"Commencer l'entretien →":"Passer à l'étape suivante →",()=>{g.act=a+1;draw(true)},"a"+(a+1))};
+ const intro=a===0?`<p class="mlet">« Bienvenue dans le processus de recrutement de Dunder Mifflin Scranton. C'est Michael. À la fin de l'entretien, je devais vous montrer une cassette, avec un petit quelque chose pour Noël. Mais Dwight l'a divisée en ${g.nt} morceaux, “par souci d'équité envers les autres candidats”. Il n'y a pas d'autres candidats. Chaque épreuve pratique vous en rend un. »</p>`:"";
+ card(`<p class="actn">${n}</p><h2 class="actt">${t}</h2>${intro}<p class="actd">${d}</p>${tapeSVG(g.tape,g.nt)}<p class="actd small">${g.tape} morceau${g.tape>1?"x":""} de cassette sur ${g.nt}</p>`,a===0?"Commencer l'entretien →":"Passer à l'étape suivante →",()=>interview(a,()=>{g.act=a+1;draw(true)}),"a"+(a+1))};
 const pieceCard=()=>{const k=g.tape-1,[who,txt]=TEASE[Math.min(k,TEASE.length-1)],N=g.nt;
  card(`<p class="actn">Morceau ${g.tape} sur ${N} récupéré</p>${tapeSVG(g.tape,N,"pulse")}<blockquote class="tease"><b>${who}</b>${txt}</blockquote>`,g.tape>=N?(g.i>=g.items.length?"Recevoir la décision de Michael →":"Plus que quelques questions →"):"Continuer →",()=>draw(true))};
 

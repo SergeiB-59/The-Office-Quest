@@ -381,3 +381,23 @@ body.vfull{overflow:hidden}
 .zero{display:block;margin-top:8px}.zero:hover,.zask button:hover{background:rgba(0,0,0,.16)}
 .zask{display:block;margin-top:8px;font:600 13px "Work Sans",sans-serif}
 .zero[hidden],.zask[hidden]{display:none}
+/* entretien avec ORDI-RH */
+.iv{padding:6px 2px}
+.ivhead{display:flex;gap:12px;align-items:center;border-bottom:2px dashed rgba(0,0,0,.15);padding-bottom:10px;margin-bottom:10px}
+.ivhead b{display:block;font:700 18px "Courier Prime",monospace}.ivhead small{color:var(--soft);font-size:12px}
+.ivava{width:58px;height:58px;flex:0 0 58px}.ivava svg{width:100%;height:100%}
+.ivava.talk .om{animation:otalk .18s steps(2) infinite}.ivava .oe{animation:oblink 4s infinite}
+@keyframes otalk{50%{height:8px;y:29px}}@keyframes oblink{0%,95%,100%{height:7px}97%{height:1px;y:22px}}
+.ivgauge{margin-left:auto;text-align:right;min-width:120px}.ivgauge small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.ivgauge span{display:block;height:8px;background:rgba(0,0,0,.1);border-radius:4px;overflow:hidden;margin:3px 0}.ivgauge i{display:block;height:100%;width:0;background:var(--green);transition:width .6s}
+.ivgauge em{font:700 15px "Courier Prime",monospace;font-style:normal}
+.ivlog{display:flex;flex-direction:column;gap:8px;min-height:160px}
+.ivb{margin:0;max-width:85%;padding:10px 14px;border-radius:12px;line-height:1.4;animation:ivin .25s ease-out}
+.ivb.ai{align-self:flex-start;background:#123a2a;color:#d8f5df;font:400 16px/1.45 "Courier Prime",monospace;border-bottom-left-radius:3px}
+.ivb.me{align-self:flex-end;background:var(--note);color:var(--ink);font-weight:600;border-bottom-right-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+@keyframes ivin{from{opacity:0;transform:translateY(6px)}}
+.ivb .dots{display:inline-flex;gap:4px}.ivb .dots i{width:6px;height:6px;border-radius:50%;background:#6ee08a;animation:idot 1s infinite}.ivb .dots i:nth-child(2){animation-delay:.15s}.ivb .dots i:nth-child(3){animation-delay:.3s}
+@keyframes idot{50%{opacity:.25}}
+.ivans{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px;min-height:44px}
+.ivans .btn{text-align:left}
+@media(max-width:600px){.ivhead{flex-wrap:wrap}.ivhead small{display:none}.ivgauge{min-width:0;flex:1 1 100%;text-align:left}.ivgauge small{letter-spacing:.04em}.ivb{max-width:95%}}
